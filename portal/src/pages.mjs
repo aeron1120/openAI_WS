@@ -213,7 +213,7 @@ function nextWorkshop(content) {
 }
 
 export function homePage(content) {
-  const { site, workshops, projects } = content;
+  const { site, workshops, projects, showcase } = content;
   const primary = primaryAction(workshops, content.studio);
   const session = featuredStudio(content.studio, workshops);
   // 홈 오른쪽에는 공개된 학생 프로젝트만 보여줍니다. 운영진 예제는 Showcase·회차 페이지에서 봐요.
@@ -235,6 +235,9 @@ export function homePage(content) {
   </div>
   </div>
 </section>
+${isRecruiting(showcase) ? h`<a class="strip" href="/showcase/">
+  <span><strong>Final Showcase</strong> <span>발표·전시·관람 신청</span> · <span>${showcase.recruitment.deadlineLabel}</span></span>
+</a>` : ''}
 ${session ? nextStudio(content, session) : h`${nextWorkshop(content)}
 ${studioStrip(content.studio)}`}`;
 }
@@ -482,20 +485,37 @@ export function projectCard(p) {
 </article>`;
 }
 
-// Showcase: 회차 페이지처럼 제목·한 줄 설명·일정/장소만 두고, 공개된 프로젝트가 있을 때만 프로젝트 칸을 보여줍니다.
+// 모집 안내는 공개 프로젝트 목록보다 먼저 보여줍니다.
 export function showcasePage(content) {
   const { site, showcase, projects } = content;
+  const { recruitment, participation, networking } = showcase;
   const student = projects.filter(p => p.kind === 'student' && p.published);
   const operator = projects.filter(p => p.kind === 'operator' && p.published);
   return h`<header class="detail-head c-${showcase.color}">
   <p class="track-kicker">${showcase.mapTitle ?? showcase.title} ${eventBadge(showcase)}</p>
   <h1>${showcase.korean}</h1>
   <p class="lead">${showcase.description}</p>
-  <dl class="info">
+  <dl class="info showcase-info">
     <div><dt>일정</dt><dd>${scheduleText(showcase, site.timeZone)}</dd></div>
     <div><dt>장소</dt><dd>${placeText(showcase)}</dd></div>
+    ${recruitment ? h`<div><dt>신청 마감</dt><dd><span>${recruitment.deadlineLabel}</span> · <span>발표·전시·일반 관람 사전 신청</span></dd></div>` : ''}
   </dl>
+  ${isRecruiting(showcase) ? h`<div class="actions">${link(recruitment.url, '발표·전시·관람 신청', 'btn btn-primary')}</div>`
+    : recruitment?.closed ? h`<p class="note">사전 신청이 마감되었습니다.</p>` : ''}
 </header>
+${participation?.length ? h`<section class="block">
+  <h2>참여 방법</h2>
+  <p>${recruitment?.selection}</p>
+  <ul class="collab showcase-options">${participation.map(option => h`<li>
+    <strong>${option.title}</strong>
+    <p>${option.detail}</p>
+    ${option.benefit ? h`<p class="showcase-benefit">${option.benefit}</p>` : ''}
+  </li>`)}</ul>
+</section>` : ''}
+${networking ? h`<section class="block box">
+  <h2>초청 연사 네트워킹 · ${networking.time}</h2>
+  <p>${networking.description}</p>
+</section>` : ''}
 ${student.length ? h`<section class="block reveal">
   <h2>학생 프로젝트</h2>
   <div class="projects">${student.map(projectCard)}</div>

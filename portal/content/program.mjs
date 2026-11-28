@@ -49,13 +49,44 @@ export const studio = {
 
 export const showcase = {
   title: 'Showcase',
-  korean: '결과물 전시 및 소개하기',
+  korean: '서울대 AI 프로젝트 쇼케이스',
   mapTitle: 'Final Showcase', // 수업 지도(/learn/) 마지막 섬 이름표
   message: '내가 만든 것을 사람들에게 보여준다',
   outcome: '프로젝트 시연과 소개 경험',
   color: 'orange',
-  description: '워크숍과 스튜디오 세션을 거치며 만든 결과물을 시연하고 소개해요.',
-  event: { status: 'tbd', start: null, end: null, place: null },
+  description: '이번 학기 ChatGPT나 Codex로 만든 프로젝트를 무대와 부스에서 소개해 주세요. 관람객은 부스에서 프로젝트를 직접 써 보고 만든 학우와 이야기를 나눌 수 있어요.',
+  event: {
+    status: 'scheduled',
+    start: '2026-12-22T16:00:00+09:00',
+    end: '2026-12-22T20:00:00+09:00',
+    place: '서울대학교 303동 해동첨단융합관 메인홀'
+  },
+  recruitment: {
+    url: 'https://forms.gle/LPk3rHwQh6eaLnBZ6',
+    opensAt: '2026-11-28T00:00:00+09:00',
+    closesAt: '2026-12-16T00:00:00+09:00',
+    deadlineLabel: '12월 15일(화)까지',
+    selection: '무대 발표와 부스 전시는 신청 마감 후 심사해서 결과를 개별 안내드립니다.'
+  },
+  participation: [
+    {
+      title: '무대 발표 · 4팀',
+      detail: '기존 프로그램 참여 여부와 관계없이 개인 또는 팀으로 지원할 수 있어요.',
+      benefit: '무대 발표자에게는 행사 후 OpenAI 공식 Featured Project 배지와 감사 선물을 드릴 예정입니다.'
+    },
+    {
+      title: '부스 전시 · 4팀',
+      detail: '교내 동아리 운영진 또는 기존 워크숍·스튜디오 세션 참여자가 지원할 수 있어요. 무대 발표와 부스 전시에 동시 지원할 수 있습니다.'
+    },
+    {
+      title: '일반 관람',
+      detail: 'AI에 관심 있는 서울대 학생이라면 누구나 환영합니다. 사전 신청은 선착순 100명이며, 당일 현장 참여도 가능해요.'
+    }
+  ],
+  networking: {
+    time: '19:05–19:40',
+    description: '관람객도 초청 연사들과 함께하는 네트워킹에 참여할 수 있어요. AI 크리에이터와 개발자에게 프로젝트를 만들며 궁금했던 점을 직접 물어보세요.'
+  }
 };
 
 // 프로젝트 카드. kind: 'student'(학생 결과물) | 'operator'(운영진 예제)

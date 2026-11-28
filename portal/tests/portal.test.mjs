@@ -203,13 +203,20 @@ test('the deployed function serves the page set for the request time and hides f
   const redirect = await get('/workshops/02', WS2_OPENS - 1);
   assert.equal(redirect.status, 308);
   assert.equal(redirect.location, 'https://example.test/workshops/02/');
+  const showcaseCutoff = Date.parse('2026-12-16T00:00:00+09:00');
+  const formLink = 'href="https://forms.gle/LPk3rHwQh6eaLnBZ6"';
+  for (const route of ['/showcase/', '/en/showcase/']) {
+    assert.ok((await get(route, showcaseCutoff - 1)).body.includes(formLink));
+    assert.ok(!(await get(route, showcaseCutoff)).body.includes(formLink));
+  }
+  assert.match((await get('/showcase/', showcaseCutoff)).body, /사전 신청이 마감되었습니다/);
 });
 
 test('undated items say 준비 중, never 미정', async t => {
   const { pages, read } = await build(t);
   for (const page of pages) assert.doesNotMatch(await read(page), /미정/, `${page} still says 미정`);
   const home = await read('/workshops/');
-  for (const kicker of ['Workshop 03</p>', 'Workshop 04</p>', 'Showcase · 학기 마무리</p>']) {
+  for (const kicker of ['Workshop 03</p>', 'Workshop 04</p>']) {
     const card = home.split(kicker)[1].split('</article>')[0];
     assert.match(card, /badge-planning">준비 중/, `${kicker} should be 준비 중`);
   }
@@ -284,9 +291,17 @@ test('open chat and contact buttons appear only when their links are set', async
   assert.match(about, /open\.kakao\.com\/o\/example/);
 });
 
-test('showcase reads like a workshop page and lists operator examples, hiding an empty student section', async t => {
-  const { read } = await build(t, defaultContent, WS2_OPENS);
+test('showcase advertises all three ways to participate and keeps the operator examples', async t => {
+  const { read } = await build(t, defaultContent, Date.parse('2026-11-28T12:00:00+09:00'));
   const html = await read('/showcase/');
+  assert.match(await read('/'), /href="\/showcase\/"[^>]*>\s*<span><strong>Final Showcase/);
+  assert.match(html, /12월 15일\(화\)까지/);
+  assert.match(html, /신청 마감 후 심사해서 결과를 개별 안내드립니다/);
+  assert.match(html, /무대 발표 · 4팀/);
+  assert.match(html, /부스 전시 · 4팀/);
+  assert.match(html, /선착순 100명/);
+  assert.match(html, /OpenAI 공식 Featured Project 배지와 감사 선물/);
+  assert.match(html, /19:05–19:40/);
   assert.doesNotMatch(html, /학생 프로젝트|학기 말 개최/, 'no empty student section or extra notes');
   assert.match(html, /<p class="track-kicker">Final Showcase /);
   assert.equal((html.match(/class="tag-operator">운영진 예제/g) ?? []).length, defaultContent.projects.filter(p => p.kind === 'operator').length);

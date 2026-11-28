@@ -50,11 +50,20 @@ export function resolveContent(content, time) {
     };
   });
   const openNumbers = new Set(workshops.filter(w => w.materials === 'open').map(w => w.number));
+  const signup = content.showcase.recruitment;
   return {
     ...content,
     workshops,
     studio: resolveStudio(content.studio, time, timeZone),
-    showcase: { ...content.showcase, event: resolveEvent(content.showcase.event, time, timeZone) },
+    showcase: {
+      ...content.showcase,
+      event: resolveEvent(content.showcase.event, time, timeZone),
+      recruitment: signup && {
+        ...signup,
+        open: time >= at(signup.opensAt) && time < at(signup.closesAt),
+        closed: time >= at(signup.closesAt)
+      }
+    },
     projects: content.projects.filter(p => p.workshop == null || openNumbers.has(p.workshop)),
     now: time
   };
@@ -66,6 +75,8 @@ export function boundaries(content) {
   const add = value => { if (value && !Number.isNaN(at(value))) times.add(at(value)); };
   for (const w of content.workshops) { add(w.materialsOpenAt); add(w.event?.start); add(w.event?.end); }
   for (const item of [content.studio, content.showcase]) { add(item.event?.start); add(item.event?.end); }
+  add(content.showcase.recruitment?.opensAt);
+  add(content.showcase.recruitment?.closesAt);
   for (const s of content.studio.sessions ?? []) { add(s.start); add(s.end); }
   return [...times].sort((a, b) => a - b);
 }

@@ -44,6 +44,11 @@ export function validateContent(content) {
   checkUrl(content.site.links.openChat, 'site.links.openChat');
   checkUrl(content.site.links.contact, 'site.links.contact');
   checkUrl(content.site.links.repository, 'site.links.repository');
+  const signup = content.showcase.recruitment;
+  if (signup) {
+    if (!isUsableUrl(signup.url)) problems.push('showcase.recruitment.url: 신청서 주소를 확인하세요.');
+    if (!(Date.parse(signup.opensAt) < Date.parse(signup.closesAt))) problems.push('showcase.recruitment: 신청 기간을 확인하세요.');
+  }
   if (!/^https:\/\/[^/]+$/.test(content.site.url)) problems.push('site.url은 https://로 시작하고 끝에 /가 없어야 합니다.');
   const slugs = new Set();
   for (const w of content.workshops) {
