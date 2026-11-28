@@ -35,6 +35,12 @@ const transcripts = Object.fromEntries([...Object.values(ws1Practice), ...Object
 // showDrafts: Recap 초안까지 보는 미리보기(PORTAL_DRAFTS=1). 배포 빌드에서는 꺼져 있습니다.
 export const defaultContent = { site, workshops, studio, showcase, projects, collaboration, decks, transcripts, recaps, learnMap, showDrafts: process.env.PORTAL_DRAFTS === '1' };
 
+function isCalendarDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? '')) return false;
+  const day = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === value;
+}
+
 // 잘못된 링크가 버튼으로 공개되지 않도록 빌드 전에 콘텐츠를 검사합니다.
 export function validateContent(content) {
   const problems = [];
@@ -56,7 +62,8 @@ export function validateContent(content) {
     if (slugs.has(w.slug)) problems.push(`${where}: slug 중복 ${w.slug}`);
     slugs.add(w.slug);
     if (!['done', 'scheduled', 'tbd', 'planning'].includes(w.event.status)) problems.push(`${where}: event.status 값 확인`);
-    if (w.event.status === 'scheduled' && !w.event.start) problems.push(`${where}: 일정 확정(scheduled)이면 event.start가 필요합니다.`);
+    if (w.event.status === 'scheduled' && !w.event.start && !w.event.date) problems.push(`${where}: 일정 확정(scheduled)이면 event.start 또는 event.date가 필요합니다.`);
+    if (w.event.date != null && !isCalendarDate(w.event.date)) problems.push(`${where}: event.date 날짜 형식 확인 (YYYY-MM-DD)`);
     for (const key of ['start', 'end']) {
       if (w.event[key] && Number.isNaN(Date.parse(w.event[key]))) problems.push(`${where}: event.${key} 날짜 형식 확인 (예: 2026-11-30T18:00:00+09:00)`);
       if (w.event[key] && !/[+-]\d\d:\d\d$|Z$/.test(w.event[key])) problems.push(`${where}: event.${key}에 시간대(+09:00)를 붙여 주세요.`);
@@ -159,9 +166,7 @@ export function validateContent(content) {
     recapSlugs.add(r.slug);
     if (!['published', 'draft'].includes(r.status)) problems.push(`${where}: status는 'published' 또는 'draft'예요.`);
     if (r.status !== 'published') return;
-    const [y, m, d] = (r.eventDate ?? '').split('-').map(Number);
-    const day = new Date(Date.UTC(y, m - 1, d));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.eventDate ?? '') || day.getUTCMonth() !== m - 1 || day.getUTCDate() !== d) problems.push(`${where}: eventDate는 실제 행사 날짜(YYYY-MM-DD)로 적어 주세요.`);
+    if (!isCalendarDate(r.eventDate)) problems.push(`${where}: eventDate는 실제 행사 날짜(YYYY-MM-DD)로 적어 주세요.`);
     for (const key of ['title', 'summary', 'intro']) if (typeof r[key] !== 'string' || !r[key].trim()) problems.push(`${where}: ${key}를 적어 주세요.`);
     if (!Array.isArray(r.photos) || !r.photos.length) problems.push(`${where}: 공개하려면 사진(photos)이 한 장 이상 있어야 해요.`);
     (r.photos ?? []).forEach((p, j) => {
@@ -199,7 +204,7 @@ async function writePages(dir, content, assets, translator = createTranslator(en
     written.push(route.path, `/en${route.path}`);
   }
   // 날짜가 정해진 회차는 '캘린더에 추가'용 파일(/workshops/<slug>/event.ics)을 함께 만듭니다.
-  for (const w of content.workshops.filter(w => w.event?.start)) {
+  for (const w of content.workshops.filter(w => w.event?.start || w.event?.date)) {
     const file = path.join(dir, pages.icsPath(w));
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, icsFile({ uid: `workshop-${w.slug}@${new URL(content.site.url).host}`, title: pages.eventTitle(w), event: w.event, details: pages.eventDetails(content.site, w), url: `${content.site.url}/workshops/${w.slug}/`, now: content.now }));

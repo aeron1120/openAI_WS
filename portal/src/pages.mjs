@@ -1,5 +1,6 @@
 import { h, raw, link, richText, isUsableUrl, isExternal, isRecruiting, eventBadge, formatSchedule, copyBlock, figure, video } from './render.mjs';
 import { monthCalendar, googleCalendarUrl, mapLinks } from './calendar.mjs';
+import { calendarStart } from './schedule.mjs';
 
 const pad = n => String(n).padStart(2, '0');
 const workshopPath = w => `/workshops/${w.slug}/`;
@@ -12,11 +13,11 @@ export const eventTitle = w => `Workshop ${w.number} · ${w.title}`;
 export const icsPath = w => `${workshopPath(w)}event.ics`;
 export const eventDetails = (site, w) => `${w.summary}\n\n자세히 보기: ${site.url}${workshopPath(w)}`;
 // 홈에 보여줄 다음 워크숍: 진행 중이거나 날짜가 정해진 다가오는 회차
-export const upcomingWorkshop = workshops => workshops.find(w => ['live', 'scheduled'].includes(w.event.status) && w.event.start);
+export const upcomingWorkshop = workshops => workshops.find(w => ['live', 'scheduled'].includes(w.event.status) && calendarStart(w.event));
 // 홈에서 크게 보여줄 Studio Session: 날짜가 정해진 다음 워크숍보다 먼저 열리면(워크숍이 없어도) 다음 회차를 고릅니다.
 export const featuredStudio = (studio, workshops) => {
   const w = upcomingWorkshop(workshops);
-  return studio.next && (!w || Date.parse(studio.next.start) < Date.parse(w.event.start)) ? studio.next : null;
+  return studio.next && (!w || Date.parse(studio.next.start) < Date.parse(calendarStart(w.event))) ? studio.next : null;
 };
 const checks = items => items?.length ? h`<ul class="checks">${items.map(item => h`<li>${item}</li>`)}</ul>` : '';
 export const slidesOf = w => w.resources.find(r => r.kind === 'slides' && isUsableUrl(r.url));
@@ -31,14 +32,14 @@ function dateOnly(event, timeZone) {
   if (!event?.date) return null;
   const day = new Date(`${event.date}T12:00:00+09:00`);
   const format = options => new Intl.DateTimeFormat('ko-KR', { timeZone, ...options }).format(day);
-  return `${format({ year: 'numeric', month: 'long', day: 'numeric' })} (${format({ weekday: 'short' })}) · 시간 추후 안내`;
+  const label = `${format({ year: 'numeric', month: 'long', day: 'numeric' })} (${format({ weekday: 'short' })})`;
+  return event.status === 'done' ? label : `${label} · 시간 추후 안내`;
 }
 const placeText = item => item.event?.place ?? (item.event?.start ? '장소 추후 안내' : '장소 준비 중');
 
-// 카드에는 상태 칩 하나만: 모집 중 > 준비 중(자료 없음) > 행사 상태(날짜·진행 완료)
+// 수업 자료만 비공개인 회차는 기존 준비 중 표시를 유지합니다.
 function cardStatus(w) {
-  if (isRecruiting(w)) return eventBadge(w);
-  if (w.materials === 'planning') return h`<span class="badge badge-planning">준비 중</span>`;
+  if (w.materials === 'planning' && !w.event.date && !isRecruiting(w)) return h`<span class="badge badge-planning">준비 중</span>`;
   return eventBadge(w);
 }
 const lockNote = w => h`<p class="opens"><span aria-hidden="true">🔒</span> 실습·슬라이드는 ${w.opensLabel}에 열려요</p>`;
@@ -186,7 +187,7 @@ function nextWorkshop(content) {
   const map = w.event.mapQuery ? mapLinks(w.event.mapQuery) : null;
   return h`<section class="next-ws c-${w.color} reveal" aria-labelledby="next-ws-title">
   <div class="next-ws-head">
-    <p class="track-kicker">다음 워크숍 ${eventBadge(w)}<span class="dday" data-dday="${w.event.start}" hidden></span></p>
+    <p class="track-kicker">다음 워크숍 ${eventBadge(w)}<span class="dday" data-dday="${calendarStart(w.event)}" hidden></span></p>
     <h2 id="next-ws-title"><a href="${workshopPath(w)}">Workshop ${pad(w.number)} · ${w.title}</a></h2>
   </div>
   <div class="next-ws-grid">
@@ -268,7 +269,7 @@ export function roadmapPage(content) {
       <p class="track-kicker">${s.kicker} ${s.status}${s.item === next ? h` <span class="badge badge-next">다음 단계</span>` : ''}</p>
       <h2><a href="${s.url}">${s.title}</a></h2>
       ${s.outcome ? h`<p class="tl-outcome">${s.outcome}</p>` : ''}
-      ${s.item.event?.start ? h`<p class="tl-date">${formatSchedule(s.item.event, site.timeZone)}</p>` : ''}
+      ${s.item.event?.start || s.item.event?.date ? h`<p class="tl-date">${scheduleText(s.item, site.timeZone)}</p>` : ''}
     </div>
   </li>`)}
 </ol>`;
@@ -357,6 +358,7 @@ export function workshopPage(content, w) {
   const index = workshops.indexOf(w);
   const prev = workshops[index - 1];
   const next = workshops[index + 1];
+  const moved = workshops.find(other => other.slug === w.rescheduledTo);
   const open = w.materials === 'open';
   const locked = w.materials === 'locked';
   const color = w.materials === 'planning' ? 'muted' : w.color;
@@ -385,6 +387,7 @@ export function workshopPage(content, w) {
   <p class="track-kicker">Workshop ${pad(w.number)} ${cardStatus(w)}</p>
   <h1>${w.title}</h1>
   <p class="lead">${w.summary}</p>
+  ${moved ? h`<p class="hint"><strong>일정 변경</strong> · <a href="${workshopPath(moved)}">Workshop ${moved.slug} · ${moved.title}</a> · ${moved.event.badge}</p>` : ''}
   ${open || isRecruiting(w) ? h`<div class="actions">
     ${isRecruiting(w) ? link(w.recruitment.url, '신청하기', 'btn btn-fill') : ''}
     ${open && w.missions.length ? h`<a class="btn ${isRecruiting(w) ? 'btn-ghost' : 'btn-fill'}" href="${lessonHref(w)}">수업 듣기에서 실습하기${arrow()}</a>` : ''}
@@ -406,6 +409,7 @@ ${pager}</div>`;
   }
 
   if (!open) {
+    if (w.event.status === 'done' && !w.missions.length) return h`<div class="c-${color}">${head}${pager}</div>`;
     const latest = workshops.filter(x => x.materials === 'open').at(-1);
     return h`<div class="c-${color}">${head}
 <section class="pending">
@@ -541,7 +545,7 @@ export function aboutPage(content) {
   <div class="box">
     <h2>진행 기록</h2>
     ${done.length
-      ? h`<ul class="checks">${done.map(w => h`<li>${keyed(h`<a href="${workshopPath(w)}">Workshop ${pad(w.number)}</a>`, formatSchedule(w.event, site.timeZone))}<br><small>${w.event.place}</small></li>`)}</ul>`
+    ? h`<ul class="checks">${done.map(w => h`<li>${keyed(h`<a href="${workshopPath(w)}">Workshop ${pad(w.number)}</a>`, scheduleText(w, site.timeZone))}<br><small>${w.event.place}</small></li>`)}</ul>`
       : h`<p class="hint">첫 회차를 준비하고 있어요.</p>`}
   </div>
 </section>

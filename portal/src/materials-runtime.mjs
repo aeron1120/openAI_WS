@@ -71,7 +71,7 @@ export async function materialResponse(request, env, url) {
     headers.set('Cache-Control', 'no-store');
     return new Response(request.method === 'HEAD' ? null : response.body, { status: 200, headers });
   }
-  const workshop = content.workshops.find(w => w.event?.start && icsPath(w) === pathname);
+  const workshop = content.workshops.find(w => (w.event?.start || w.event?.date) && icsPath(w) === pathname);
   if (workshop) return reply(icsFile({ uid: `workshop-${workshop.slug}@${new URL(content.site.url).host}`, title: eventTitle(workshop), event: workshop.event,
     details: eventDetails(content.site, workshop), url: `${content.site.url}/workshops/${workshop.slug}/`, now: content.now }), 200, 'text/calendar; charset=utf-8', request.method);
   const all = routes(content);

@@ -15,7 +15,7 @@ const utcStamp = value => new Date(value).toISOString().replace(/[-:]/g, '').rep
 
 // 행사 날이 들어 있는 달의 달력. 오늘 표시는 main.js가 data-date를 보고 붙입니다.
 export function monthCalendar(event, timeZone, label) {
-  const { year, month, day } = localDate(event.start, timeZone);
+  const { year, month, day } = localDate(event.start ?? event.date, timeZone);
   const blanks = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
   const length = new Date(Date.UTC(year, month, 0)).getUTCDate();
   const cells = [...Array(blanks).fill(null), ...Array.from({ length }, (_, i) => i + 1)];
@@ -30,8 +30,17 @@ export function monthCalendar(event, timeZone, label) {
 </table>`;
 }
 
+function calendarPeriod(event) {
+  if (event.start) return { start: utcStamp(event.start), end: utcStamp(event.end ?? event.start) };
+  // 종일 일정의 종료 날짜는 마지막 날의 다음 날입니다.
+  const nextDay = new Date(event.date);
+  nextDay.setUTCDate(nextDay.getUTCDate() + 1);
+  return { start: event.date.replaceAll('-', ''), end: nextDay.toISOString().slice(0, 10).replaceAll('-', '') };
+}
+
 export function googleCalendarUrl({ title, event, details }) {
-  const params = new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${utcStamp(event.start)}/${utcStamp(event.end ?? event.start)}`, details, location: event.place ?? '', ctz: 'Asia/Seoul' });
+  const { start, end } = calendarPeriod(event);
+  const params = new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${start}/${end}`, details, location: event.place ?? '', ctz: 'Asia/Seoul' });
   return `https://calendar.google.com/calendar/render?${params}`;
 }
 
@@ -50,9 +59,11 @@ function fold(line) {
   return out.join('\r\n ');
 }
 export function icsFile({ uid, title, event, details, url, now }) {
+  const { start, end } = calendarPeriod(event);
+  const type = event.start ? '' : ';VALUE=DATE';
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//OpenAI Student Collective SNU//Portal//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'BEGIN:VEVENT', `UID:${uid}`, `DTSTAMP:${utcStamp(now)}`, `DTSTART:${utcStamp(event.start)}`, `DTEND:${utcStamp(event.end ?? event.start)}`,
+    'BEGIN:VEVENT', `UID:${uid}`, `DTSTAMP:${utcStamp(now)}`, `DTSTART${type}:${start}`, `DTEND${type}:${end}`,
     `SUMMARY:${icsText(title)}`, event.place ? `LOCATION:${icsText(event.place)}` : null, `DESCRIPTION:${icsText(details)}`, `URL:${url}`,
     'END:VEVENT', 'END:VCALENDAR'
   ].filter(Boolean).map(fold).join('\r\n') + '\r\n';

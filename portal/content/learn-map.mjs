@@ -31,12 +31,12 @@ export const learnMap = {
     ]
   },
   3: {
-    tab: '게임 배틀',
+    tab: '크리스마스 마켓',
     art: { file: 'island-03.webp', width: 1200, height: 938, alt: '돌벽을 돌려 길을 바꾸는 섬' },
     robot: [0.2, 0.62]
   },
   4: {
-    tab: '다음 수업',
+    tab: '게임 배틀',
     art: { file: 'island-04.webp', width: 1100, height: 1100, alt: '아래층과 위층을 잇는 승강기가 있는 섬' },
     robot: [0.22, 0.78]
   },
