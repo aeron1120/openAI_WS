@@ -4,25 +4,32 @@
 // - 신청: 행사가 시작되면 recruitment.open을 끕니다
 
 const at = value => value ? Date.parse(value) : NaN;
+// 날짜만 공지한 행사는 한국 시간 자정부터 그날의 일정으로 표시합니다.
+export const calendarStart = event => event.start ?? (event.date ? `${event.date}T00:00:00+09:00` : null);
+const afterEventDay = date => date ? Date.parse(`${date}T00:00:00+09:00`) + 86_400_000 : NaN;
 
 // '11/2 (월) 18:00' 형식 (한국 시간)
-export function shortTime(value, timeZone) {
+export function shortTime(value, timeZone, dateOnly = false) {
   const date = new Date(value);
   const part = options => new Intl.DateTimeFormat('ko-KR', { timeZone, ...options }).formatToParts(date);
   const pick = (parts, type) => parts.find(p => p.type === type)?.value;
   const md = part({ month: 'numeric', day: 'numeric' });
-  const hm = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   const weekday = new Intl.DateTimeFormat('ko-KR', { timeZone, weekday: 'short' }).format(date);
-  return `${pick(md, 'month')}/${pick(md, 'day')} (${weekday}) ${pick(hm, 'hour')}:${pick(hm, 'minute')}`;
+  const day = `${pick(md, 'month')}/${pick(md, 'day')} (${weekday})`;
+  if (dateOnly) return day;
+  const hm = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  return `${day} ${pick(hm, 'hour')}:${pick(hm, 'minute')}`;
 }
 
 function resolveEvent(event, time, timeZone) {
   if (!event) return event;
   const resolved = { ...event };
-  if (event.end && time >= at(event.end)) resolved.status = 'done';
+  const start = calendarStart(event);
+  const end = event.end ? at(event.end) : afterEventDay(event.date);
+  if (time >= end) resolved.status = 'done';
   else if (event.start && time >= at(event.start)) resolved.status = 'live';
-  else if (event.start) resolved.status = 'scheduled';
-  if (event.start) resolved.badge = shortTime(event.start, timeZone);
+  else if (start) resolved.status = 'scheduled';
+  if (start) resolved.badge = shortTime(start, timeZone, !event.start);
   return resolved;
 }
 
@@ -73,7 +80,10 @@ export function resolveContent(content, time) {
 export function boundaries(content) {
   const times = new Set();
   const add = value => { if (value && !Number.isNaN(at(value))) times.add(at(value)); };
-  for (const w of content.workshops) { add(w.materialsOpenAt); add(w.event?.start); add(w.event?.end); }
+  for (const w of content.workshops) {
+    add(w.materialsOpenAt); add(w.event?.start); add(w.event?.end);
+    if (w.event?.date && !w.event.end) times.add(afterEventDay(w.event.date));
+  }
   for (const item of [content.studio, content.showcase]) { add(item.event?.start); add(item.event?.end); }
   add(content.showcase.recruitment?.opensAt);
   add(content.showcase.recruitment?.closesAt);

@@ -36,6 +36,9 @@ test('saved release controls pages, lesson, slides and examples together without
     }
   } };
   const get = (route, method = 'GET') => onRequest({ request: new Request(`https://portal.test${route}`, { method }), env, next: () => new Response('unsafe fallback', { status: 299 }) });
+  const calendar = await get('/workshops/04/event.ics');
+  assert.equal(calendar.status, 200);
+  assert.match(await calendar.text(), /DTSTART;VALUE=DATE:20261220/);
   const ws2 = defaultContent.workshops.find(w => w.number === 2);
   const deck = /\/d\/([^/]+)/.exec(ws2.resources.find(r => r.kind === 'slides').url)[1];
   const slide = `/slides/${deck}/${defaultContent.decks[deck].pages[0].file}`;

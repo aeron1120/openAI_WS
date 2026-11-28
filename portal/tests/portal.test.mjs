@@ -213,7 +213,9 @@ test('the deployed function serves the page set for the request time and hides f
 });
 
 test('undated items say 준비 중, never 미정', async t => {
-  const { pages, read } = await build(t);
+  const content = clone(defaultContent);
+  for (const w of content.workshops.slice(2)) w.event = { status: 'planning', start: null, end: null };
+  const { pages, read } = await build(t, content);
   for (const page of pages) assert.doesNotMatch(await read(page), /미정/, `${page} still says 미정`);
   const home = await read('/workshops/');
   for (const kicker of ['Workshop 03</p>', 'Workshop 04</p>']) {
@@ -246,14 +248,24 @@ test('an open recruitment with a real link becomes the primary action', async t 
   assert.doesNotMatch(await read('/workshops/02/'), /docs\.google\.com\/presentation/);
 });
 
-test('planning workshops show only topic and status, no missions or downloads', async t => {
-  const { read } = await build(t);
-  const html = await read('/workshops/03/');
-  assert.match(html, /이 회차는 준비하고 있어요/);
-  // 날짜만 정해진 회차는 날짜와 '시간 추후 안내'를, 아무것도 없는 회차는 '일정 준비 중'을 보여줘요.
-  assert.match(html, /<dd>2026년 11월 27일 \(금\) · 시간 추후 안내<\/dd>/);
-  assert.match(await read('/workshops/04/'), /일정 준비 중/);
-  assert.doesNotMatch(html, /class="mission"|copy-block|<video/);
+test('Workshop 3 points to the rescheduled game battle in Workshop 4 with its date in both languages', async t => {
+  const { read, outDir } = await build(t, defaultContent, Date.parse('2026-11-28T12:00:00+09:00'));
+  const previous = await read('/workshops/03/');
+  assert.match(previous, /<h1>크리스마스 마켓 워크숍<\/h1>/);
+  assert.match(previous, /<dd>2026년 11월 27일 \(금\) 18:00<\/dd>/);
+  assert.match(previous, /일정 변경[\s\S]*?href="\/workshops\/04\/">Workshop 04 · 대학전쟁/);
+  assert.doesNotMatch(previous, /이 회차는 준비하고 있어요/);
+  const current = await read('/workshops/04/');
+  assert.match(current, /<h1>대학전쟁: AI 게임 빌드 배틀<\/h1>/);
+  assert.match(current, /<dd>2026년 12월 20일 \(일\) · 시간 추후 안내<\/dd>/);
+  assert.doesNotMatch(current, /class="mission"|copy-block|<video/);
+  assert.match(await read('/en/workshops/03/'), /href="\/en\/workshops\/04\/">Workshop 04 · Campus Wars/);
+  assert.match(await read('/en/workshops/04/'), /Sun, Dec 20, 2026 · time to be announced/);
+  const home = await read('/');
+  assert.match(home, /id="next-ws-title"><a href="\/workshops\/04\/">Workshop 04 · 대학전쟁/);
+  assert.match(home, /dates=20261220%2F20261221/);
+  const ics = await readFile(path.join(outDir, 'workshops/04/event.ics'), 'utf8');
+  assert.match(ics, /\r\nDTSTART;VALUE=DATE:20261220\r\nDTEND;VALUE=DATE:20261221\r\n/);
 });
 
 test('workshops link the student slides, never the presenter deck', async t => {
@@ -708,7 +720,7 @@ test('the course map shows one island at a time with a stage bar, a mission pane
   assert.equal(devices.length, 3);
   for (const step of devices) assert.ok(ws2.missions.some(m => m.id === step), `${step} is a real step`);
   assert.match(s2, /data-go="review"[\s\S]*?복습 섬 →/);
-  assert.match(s2, /data-go="3"[\s\S]*?03 · 게임 배틀/);
+  assert.match(s2, /data-go="3"[\s\S]*?03 · 크리스마스 마켓/);
   // Workshop 01의 로그인·지도·날씨 블록은 실제 수업처럼 셋 중 하나를 고르는 것으로 설명합니다.
   const s1 = html.match(/<section class="scene" id="scene-1"[\s\S]*?<\/section>/)[0];
   assert.ok(s1.includes(`href="/learn/01/#step-${ws1.missions[0].id}"`));
@@ -716,9 +728,10 @@ test('the course map shows one island at a time with a stage bar, a mission pane
   assert.match(s1, /셋 중 하나를 골라/);
   // 열리지 않은 회차·FINAL: 수업 링크와 장치 없이 안내만
   const s3 = html.match(/<section class="scene is-fog" id="scene-3"[\s\S]*?<\/section>/)[0];
-  assert.match(s3, /Game Build Battle[\s\S]*?다음 도전[\s\S]*?11월 27일에 열려요/);
+  assert.match(s3, /Early Christmas Workshop[\s\S]*?11\/27 \(금\) 18:00/);
   assert.doesNotMatch(s3, /data-device=|data-continue|\/learn\/03\//);
-  assert.match(html, /<section class="scene is-fog" id="scene-4"[\s\S]*?다음 워크숍[\s\S]*?준비 중/);
+  assert.match(s3, /data-go="4"[\s\S]*?04 · 게임 배틀/);
+  assert.match(html, /<section class="scene is-fog" id="scene-4"[\s\S]*?Game Build Battle[\s\S]*?12\/20 \(일\)/);
   const final = html.match(/<section class="scene" id="scene-final"[\s\S]*?<\/section>/)[0];
   assert.match(final, /Final Showcase[\s\S]*?href="\/showcase\/"/);
   assert.doesNotMatch(final, /data-go="(?!review)/);
@@ -837,7 +850,7 @@ test('home shows the next workshop with a calendar, a map and calendar links ins
 });
 
 test('after the last dated workshop and studio session end, home says the next one is being prepared', async t => {
-  const { read } = await build(t, defaultContent, Date.parse('2026-11-09T20:00:00+09:00'));
+  const { read } = await build(t, defaultContent, Date.parse('2026-12-21T00:00:00+09:00'));
   const home = await read('/');
   assert.match(home, /다음 워크숍 일정을 준비하고 있어요/);
   assert.doesNotMatch(home, /<iframe|class="cal"/);
