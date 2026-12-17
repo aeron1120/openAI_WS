@@ -59,7 +59,7 @@ export const showcase = {
     status: 'scheduled',
     start: '2026-12-22T16:00:00+09:00',
     end: '2026-12-22T20:00:00+09:00',
-    place: '서울대학교 303동 해동첨단융합관 메인홀'
+    place: '서울대학교 32-1동 해동학술문화관'
   },
   recruitment: {
     url: 'https://forms.gle/LPk3rHwQh6eaLnBZ6',

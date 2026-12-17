@@ -246,7 +246,7 @@ const studio = {
 const showcase = {
   '서울대 AI 프로젝트 쇼케이스': 'SNU AI Project Showcase',
   '이번 학기 ChatGPT나 Codex로 만든 프로젝트를 무대와 부스에서 소개해 주세요. 관람객은 부스에서 프로젝트를 직접 써 보고 만든 학우와 이야기를 나눌 수 있어요.': 'Share a project you built with ChatGPT or Codex this semester, on stage or at a booth. Visitors can try the projects and talk with the students who made them.',
-  '서울대학교 303동 해동첨단융합관 메인홀': 'Main Hall, Haedong Advanced Convergence Building (Building 303), Seoul National University',
+  '서울대학교 32-1동 해동학술문화관': 'Haedong Academic & Cultural Center (Building 32-1), Seoul National University',
   '신청 마감': 'Deadline',
   '12월 15일(화)까지': 'Through Tuesday, December 15',
   '발표·전시·관람 신청': 'Register to present, exhibit or attend',
