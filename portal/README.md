@@ -3,7 +3,8 @@
 학기 로드맵, 회차별 실습 가이드, Studio Session, Showcase, 운영·협력 안내를 모은 정적 사이트입니다.
 
 - 공개 주소: https://snu-student-collective.pages.dev/
-- 배포: Cloudflare Pages 프로젝트 `snu-student-collective` (직접 업로드, Git 연결 없음)
+- 배포: Cloudflare Pages 프로젝트 `snu-student-collective` (GitHub `main` 연동)
+- 홈페이지: `/`와 `/en/`은 `../snu-preview/`의 한국어·영어 소개 페이지를 표시합니다. `node scripts/serve.mjs`로 실제 경로와 동일하게 확인합니다.
 - 외부 패키지 없음. Node.js 20 이상만 있으면 됩니다. `npm install`이 필요하지 않습니다.
 - 글꼴은 Pretendard를 jsDelivr에서 불러오고, 불러오지 못하면 기기 기본 글꼴로 보입니다.
 

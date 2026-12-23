@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>OpenAI Student Collective | SNU</title>
+  <link rel="icon" href="assets/collective.png">
+  <link rel="preload" as="image" href="assets/snu-crest.svg">
+  <script>
+    if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('opening');
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="wording.js"></script>
+  <script defer src="preview.js"></script>
+  <script defer src="assets/land.js"></script>
+  <script defer src="campuses.js"></script>
+  <script defer src="globe.js"></script>
+</head>
+<body>
+  <div class="welcome" aria-hidden="true">
+    <div class="lockup">
+      <img src="assets/collective.png" alt="" fetchpriority="high">
+      <span>×</span>
+      <img src="assets/snu-crest.svg" alt="">
+    </div>
+  </div>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="idea" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-10a7 7 0 0 1 14 0c0 6-4 6-4 10ZM10 22h4M9 8q.3-2.5 3-3"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M9 12l-3 2.5L9 17m6-5 3 2.5-3 2.5"/></symbol>
+    <symbol id="studio" viewBox="0 0 24 24"><path d="M5 16H2V4h15v4M9 10h13v10h-2v3l-5-3H9Z"/><path d="M5 16v3l4-3"/></symbol>
+    <symbol id="stage" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M12 16v4m-5 2 5-2 5 2M10 7l5 2.5-5 2.5z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.4" ry="9.6"/><path d="M2.4 12h19.2"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header class="site-head">
+    <div class="wrap bar">
+      <a href="#home" class="brand"><img src="assets/collective.png" alt=""><span>OpenAI&nbsp;</span>Student Collective<img class="school-mark" src="assets/snu-crest.svg" alt="서울대학교"></a>
+      <nav id="links" aria-label="Menu">
+        <a href="#home" data-copy="navHome"></a>
+        <a href="#purpose" data-copy="navPurpose"></a>
+        <a href="#program" data-copy="navProgram"></a>
+        <a href="#leads" data-copy="navLeads"></a>
+        <a href="#recap" class="recap-link" data-copy="navRecap"></a>
+      </nav>
+      <div class="tools">
+        <button class="language" aria-label="Switch to English"><svg class="icon"><use href="#globe"/></svg><span>EN</span></button>
+        <button class="mobile-menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg class="icon"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="intro">
+      <section id="home">
+        <div class="hero wrap spectrum">
+          <div class="hero-copy">
+            <div class="campus"><img src="assets/snu-crest.svg" alt=""><span data-copy="campus"></span></div>
+            <h1>OpenAI Student<br>Collective</h1>
+            <div class="lead">
+              <p data-copy="introduction"></p>
+            </div>
+            <div class="actions">
+              <a class="cta" href="#recap"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span data-copy="recapLink"></span></a>
+              <a class="more" href="#program"><span data-copy="guideLink"></span></a>
+            </div>
+          </div>
+          <div class="network">
+            <div class="map-view">
+            <div class="earth">
+              <canvas tabindex="0" role="img" aria-describedby="globe-hint"></canvas>
+              <div class="pins"></div>
+              <a class="snu-tag" href="https://luma.com/openai-collective-snu" target="_blank" rel="noopener noreferrer">SNU
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+              </a>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" class="zoom-in"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              <button type="button" class="zoom-out"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            </div>
+            <button type="button" class="zoom-view">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>
+              <span></span>
+            </button>
+            </div>
+            <span id="globe-hint" data-copy="globeHint" class="visually-hidden"></span>
+            <div class="calendar-links">
+              <button type="button" class="directory" aria-haspopup="dialog">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+                <span data-copy="campusCalendars"></span>
+              </button>
+              <a href="https://luma.com/openai-studentcollective" target="_blank" rel="noopener noreferrer">
+                <span data-copy="globalCalendar"></span>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="purpose">
+        <div class="wrap statements">
+          <article>
+            <h2 data-copy="missionLabel"></h2>
+            <div>
+              <h3 data-copy="missionHeadline"></h3>
+              <p data-copy="missionText"></p>
+            </div>
+          </article>
+          <article>
+            <h2 data-copy="visionLabel"></h2>
+            <div>
+              <h3 data-copy="visionHeadline"></h3>
+              <p data-copy="visionText"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="program" class="block wrap">
+        <div class="section-title">
+          <div><div class="eyebrow" data-copy="programLabel"></div><h2 data-copy="programHeading"></h2></div>
+          <a href="#recap" class="inline" data-copy="recapLink"></a>
+        </div>
+        <div class="programs"></div>
+      </section>
+      <section id="leads" class="wrap leads">
+        <div class="lead-intro">
+          <h2 data-copy="leadsHeading"></h2>
+          <p data-copy="leadsText"></p>
+          <a class="inline" href="https://openai.com/ko-KR/student-collective/" target="_blank" rel="noopener noreferrer" data-copy="officialLink"></a>
+        </div>
+        <div class="profiles">
+          <article>
+            <span class="lead-badge"><img src="assets/openai.svg" alt=""><span data-copy="leadBadge"></span></span>
+            <h3><span data-copy="seolynnName"></span> <small data-copy="seolynnName" data-reverse></small></h3>
+            <p class="major" data-copy="seolynnMajor"></p>
+            <p data-copy="seolynnBio"></p>
+            <a class="lead-email" href="mailto:seolynn07@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>seolynn07@gmail.com</a>
+            <a class="inline" href="https://www.linkedin.com/in/seolynn-park-68197b43a" target="_blank" rel="noopener noreferrer" aria-label="Seolynn Park LinkedIn">LinkedIn</a>
+          </article>
+          <article>
+            <span class="lead-badge"><img src="assets/openai.svg" alt=""><span data-copy="leadBadge"></span></span>
+            <h3><span data-copy="taehyunName"></span> <small data-copy="taehyunName" data-reverse></small></h3>
+            <p class="major" data-copy="taehyunMajor"></p>
+            <p data-copy="taehyunBio"></p>
+            <a class="lead-email" href="mailto:aeron1120@snu.ac.kr"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>aeron1120@snu.ac.kr</a>
+            <a class="inline" href="https://www.linkedin.com/in/th1120/" target="_blank" rel="noopener noreferrer" aria-label="Taehyun Kim LinkedIn">LinkedIn</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <section id="recap" class="wrap" hidden>
+      <div class="recap-heading spectrum">
+        <div><div class="eyebrow" data-copy="recapLabel"></div><h1 tabindex="-1" data-copy="semester"></h1></div>
+        <img class="blossom" src="assets/openai.svg" alt="">
+      </div>
+      <div class="recap-tools">
+        <a class="return inline" href="#home" data-copy="returnLink"></a>
+        <div class="controls">
+          <button class="prev" data-copy="previous"></button>
+          <span class="position"></span>
+          <button class="next" data-copy="next"></button>
+        </div>
+      </div>
+      <div class="journal">
+        <div class="dates" role="group"></div>
+        <div class="event-picker"><select></select><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+        <article class="story" aria-live="polite" aria-atomic="true">
+          <div class="meta"></div>
+          <h2></h2>
+          <p></p>
+          <div class="media"></div>
+          <dl class="story-details"></dl>
+          <div class="resources"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <dialog id="calendars" aria-labelledby="calendar-title">
+    <div class="dialog-head">
+      <h2 id="calendar-title" data-copy="campusCalendars"></h2>
+      <button type="button" class="close-directory"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <input type="search" id="school-search" autocomplete="off" autofocus>
+    <button class="reset-schools inline" type="button" data-copy="allSchools" hidden></button>
+    <div class="school-results"></div>
+    <a class="all-events" href="https://luma.com/openai-studentcollective" target="_blank" rel="noopener noreferrer">
+      <span data-copy="globalCalendar"></span><span aria-hidden="true">Luma ↗</span>
+    </a>
+  </dialog>
+  <footer><div class="wrap">
+    <b>OpenAI Student Collective <span>·</span> SNU</b>
+    <div class="footer-links">
+      <a href="https://snu-student-collective.pages.dev/learn/" class="inline" data-copy="courseLink"></a>
+      <a href="https://snu-student-collective.pages.dev/workshops/" class="inline" data-copy="workshopLink"></a>
+      <a href="#home" class="inline" data-copy="footerLink"></a>
+    </div>
+  </div></footer>
+</body>
+</html>

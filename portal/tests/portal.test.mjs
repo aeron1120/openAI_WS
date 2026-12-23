@@ -172,6 +172,34 @@ test('at the start time Workshop 2 opens, and after it ends it is marked done', 
   assert.match((await ended.read('/workshops/')).match(/<article class="track c-violet[\s\S]*?<\/article>/)[0], /진행 완료/);
 });
 
+test('both public homepages use the introduction independently of lesson settings', async t => {
+  const { outDir } = await build(t);
+  const config = JSON.parse(await readFile(path.join(outDir, '_routes.json'), 'utf8'));
+  assert.ok(config.exclude.includes('/introduction/*'));
+  const ASSETS = {
+    async fetch(req) {
+      const uri = new URL(req.url);
+      assert.ok(['/introduction/', '/introduction/en/'].includes(uri.pathname));
+      const content = await readFile(path.join(outDir, uri.pathname, 'index.html'), 'utf8');
+      return new Response(req.method === 'HEAD' ? null : content);
+    }
+  };
+  for (const env of [{ ASSETS }, { ASSETS, LEARN_API_ORIGIN: 'https://learn.test', PROXY_SECRET: 'test' }]) {
+    for (const [route, lang] of [['/', 'ko'], ['/en/', 'en'], ['/index.html', 'ko'], ['/en/index.html', 'en']]) {
+      const request = new Request('https://portal.test' + route + '?source=link');
+      const homepage = await (await onRequest({ request, env })).text();
+      assert.ok(homepage.includes('<html lang="' + lang + '">'));
+      assert.match(homepage, /id="recap"/);
+      assert.match(homepage, /src="\/introduction\/globe.js"/);
+      for (const [, file] of homepage.matchAll(/(?:src|href)="(\/introduction\/[^"]+)"/g)) {
+        assert.ok(await exists(path.join(outDir, file)), file);
+      }
+      const head = new Request(request, { method: 'HEAD' });
+      assert.equal((await onRequest({ request: head, env })).body, null);
+    }
+  }
+});
+
 test('the deployed function serves the page set for the request time and hides future pages', async t => {
   const { outDir } = await build(t);
   const env = {
