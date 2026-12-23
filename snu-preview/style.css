@@ -181,6 +181,9 @@ footer a{flex:none}
 .story-details{margin:26px 0 0}
 .story-details>div{display:grid;grid-template-columns:24% 1fr;gap:3%;border-top:1px solid var(--line);padding:18px 0}
 .story-details dt{font-size:16px;font-weight:620;line-height:1.65}
+.story-details dt small{display:block;color:#59449c;font-size:13px;margin-bottom:3px;letter-spacing:.01em}
+.story-details dd a{display:block;width:fit-content;margin-top:8px;font-weight:560;color:#43328a;text-decoration:underline;text-underline-offset:4px}
+.story-details dd a:hover{color:var(--ink)}
 .story-details dd{margin:0;color:#444540;font-size:16px;line-height:1.65;text-wrap:pretty}
 .build{background:var(--mint);padding:clamp(18px,3vw,32px);border-radius:20px;margin-top:14px}
 .build h3{margin:0;font-size:21px;letter-spacing:-.035em}

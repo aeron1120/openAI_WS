@@ -231,8 +231,12 @@ const wording = {
     en: `Cry Cheese Burger AX Hackathon`
   },
   hackathonText: {
-    ko: `서울대학교와 연세대학교 OpenAI Student Collective가 공동 주최한 해커톤입니다. 서울대 DWNC, 연세대 YBIGTA, 고려대 ITS 학생들이 팀을 이뤄 크라이치즈버거 매장의 업무를 개선할 AI 시제품을 만들고 발표했습니다.`,
-    en: `The SNU and Yonsei OpenAI Student Collectives co-hosted this hackathon. Students from SNU’s DWNC, Yonsei’s YBIGTA and Korea University’s ITS teamed up to build and present AI prototypes for Cry Cheese Burger restaurants.`
+    ko: `서울대학교와 연세대학교 OpenAI Student Collective가 공동 주최한 해커톤입니다. 서울대 DWNC, 연세대 YBIGTA, 고려대 ITS 학생들이 크라이치즈버거 매장에서 실제로 겪는 문제에 도전했습니다.`,
+    en: `The SNU and Yonsei OpenAI Student Collectives brought together students from SNU’s DWNC, Yonsei’s YBIGTA and Korea University’s ITS to tackle everyday problems at Cry Cheese Burger restaurants.`
+  },
+  hackathonTracks: {
+    ko: `해커톤은 식자재 발주와 매장 운영 두 트랙으로 진행했습니다. 각 팀은 ChatGPT와 Codex를 활용해 매장 직원이 반복하는 업무를 줄일 방법을 찾고, 직접 만든 시제품으로 아이디어를 시연했습니다.`,
+    en: `The hackathon had two tracks, ingredient ordering and store operations. Teams used ChatGPT and Codex to build and demo prototypes that could save staff time on routine tasks.`
   },
   hackathonAlt: {
     ko: `행사 현장에서 기념사진을 찍는 해커톤 참가자들`,
@@ -317,13 +321,13 @@ const wording = {
   },
 
   orders: {
-    ko: `판매량과 현재 재고, 입고 예정량을 바탕으로 발주량을 추천하고 담당자가 검토해 승인할 수 있도록 설계하는 과제였습니다.`,
-    en: `The first challenge was to recommend order quantities using sales, stock levels and scheduled deliveries, then let staff review and approve each order.`
+    ko: `판매량과 남은 재고, 입고 예정량을 바탕으로 다음 발주량을 추천하는 도구를 설계했습니다. 담당자는 추천 수량을 검토한 뒤 발주를 승인할 수 있습니다.`,
+    en: `Teams designed tools that suggest how much to order based on sales, stock on hand and incoming deliveries. Staff can review the quantities before approving an order.`
   },
 
   operations: {
-    ko: `수기로 작성해 사진으로 전달하던 점검표를 디지털화하고, 점장과 관리자가 매장별 특이 사항과 후속 조치를 확인할 수 있도록 하는 과제였습니다.`,
-    en: `The second challenge was to replace photos of handwritten checklists with a digital record that helps managers track issues and follow-up actions across stores.`
+    ko: `직원이 점검표를 손으로 작성해 사진으로 보내는 대신, 현장에서 바로 기록하는 방식을 제안했습니다. 점장과 관리자는 매장별 문제와 후속 조치를 한눈에 확인할 수 있습니다.`,
+    en: `Teams prototyped digital inspection reports to replace photos of handwritten checklists. Managers can see which issues each store flagged and what staff did to resolve them.`
   },
 
   launchDetail: {
@@ -354,6 +358,21 @@ const wording = {
   battleOpen: {
     ko: `대학전쟁 개회식에서 진행자가 행사 안내를 하는 모습`,
     en: `An organizer introduces the hackathon on stage`
+  },
+
+  campusDemo: {
+    ko: `꽁밥 캠퍼스 열기`,
+    en: `Open Kkongbap Campus`
+  },
+
+  circuitProject: {
+    ko: `학생들은 스위치를 켜는 순서에 따라 회로를 지나는 신호가 어떻게 달라지는지 실험했습니다. AI로 회로를 시뮬레이션한 뒤, 64칸짜리 회로를 직접 조립해 측정값과 예측값을 비교했습니다.`,
+    en: `How does the order in which switches turn on affect a signal? The team used AI to simulate a circuit, then assembled a 64-cell version by hand and compared the measurements with their predictions.`
+  },
+
+  spaceProject: {
+    ko: `플레이어가 우주선을 몰고 정거장을 오가며 광석을 사고파는 게임입니다. 한곳에 많이 팔수록 시세가 떨어지기 때문에, 보급 기지를 짓고 더 먼 시장으로 향하는 항로를 개척해야 합니다.`,
+    en: `Players pilot a spaceship between stations to trade ore. Selling too much in one market drives the price down, so players build supply bases to reach new buyers farther away.`
   },
 
   campusProject: {
