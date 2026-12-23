@@ -20,21 +20,22 @@ const programs = [
   [w.studioName, null, '5+', w.studioText],
   [w.showcaseName, '12-22', '1', w.showcaseText]
 ];
-const slides = id => ['실습 슬라이드','Google Slides','https://docs.google.com/presentation/d/'+id+'/edit?usp=sharing'];
-const guide = n => ['실습 안내','Workshop guide','https://snu-student-collective.pages.dev/workshops/0'+n+'/'];
+const slides = id => ['워크숍 슬라이드','View slides','https://docs.google.com/presentation/d/'+id+'/edit?usp=sharing'];
 const events = [
   { day:'10-26', picker:w.firstAppPicker, category:w.firstAppCategory, title:w.firstAppTitle, intro:w.firstAppText,
     photos:[['ws1-1026.jpg',w.firstAppAlt]],
     rows:[['웹앱 제작','Building the app',w.firstAppDetail],['실시간 날씨','Live weather',w.weatherDetail]],
-    links:[slides('1pUcnsVa0Ab_z_ZxbVnO6cCHCIcTYVVvz10C9Tt52xuU'),guide(1),
-      ['예제 코드','Starter code','https://github.com/aeron1120/openAI_WS']] },
+    build:w.buildApp,
+    links:[slides('1pUcnsVa0Ab_z_ZxbVnO6cCHCIcTYVVvz10C9Tt52xuU'),
+      ['웹앱 파일 (ZIP)','Web app starter (ZIP)',new URL('web-app-starter.zip',photoRoot).href]] },
   { day:'10-31', picker:w.hackathonPicker, category:w.hackathonCategory, title:w.hackathonTitle, intro:w.hackathonText,
     photos:[['ax-hackathon-1031.jpg',w.hackathonAlt]],
     rows:[['식자재 발주','Ingredient orders',w.orders],['매장 운영','Store operations',w.operations]] },
   { day:'11-02', picker:w.launchPicker, category:w.launchCategory, title:w.launchTitle, intro:w.launchText,
     rows:[['첫 배포','First deployment',w.launchDetail],['수정과 복구','Updates and recovery',w.previewDetail]],
-    links:[slides('1N_guFeYU5IbLcgVMR8LI8MYdEZup9dK0gm32qI8W4kE'),guide(2),
-      ['실습 예제 ZIP','Starter files (ZIP)','https://snu-student-collective.pages.dev/downloads/workshop2-site.zip']] },
+    build:w.buildSite,
+    links:[slides('1N_guFeYU5IbLcgVMR8LI8MYdEZup9dK0gm32qI8W4kE'),
+      ['사이트 파일 (ZIP)','Site starter (ZIP)',new URL('/downloads/workshop2-site.zip',location.protocol==='file:'?'https://snu-student-collective.pages.dev':location.origin).href]] },
   { day:'12-20', picker:w.battleTitle, category:w.battleCategory, title:w.battleTitle, intro:w.battleText,
     photos:[['game-build-teams.jpg',w.battleAlt],['game-build-opening.jpg',w.battleOpen],['game-build-group.jpg',w.battleGroup]],
     rows:[['게임 개발과 멘토링','Development and mentoring',w.battleDetail],['심사와 결선','Judging and finals',w.finals],['공동 주최 및 협력','Event partners',w.battleHosts]] },
@@ -155,7 +156,7 @@ function selectEvent(i) {
   $('.prev').disabled = i===0;
   $('.next').disabled = i===events.length-1;
   $('.position').textContent='0'+(i+1)+' / 0'+events.length;
-  const {day,category,title,intro,photos,rows,links=[]}=events[i];
+  const {day,category,title,intro,photos,rows,build,links=[]}=events[i];
   const displayDate=new Date('2026-'+day+'T12:00:00').toLocaleDateString(pick('ko-KR','en-US'),{month:'long',day:'numeric',year:'numeric'});
   if(changed)photoIndex=0;
   if(isRecap() && (location.hash!=='#recap' || i!==0)){
@@ -174,10 +175,15 @@ function selectEvent(i) {
     row.append(label,text);
     return row;
   }));
-  $('.resources').replaceChildren(...links.map(([ko,en,url])=>{
+  $('.build').hidden=!build;
+  $('.build p').textContent=build ? local(build) : '';
+  $('.project-links').replaceChildren();
+  $('.build .resources').replaceChildren();
+  $(build ? '.build .resources' : '.project-links').replaceChildren(...links.map(([ko,en,url])=>{
     const link=document.createElement('a');
     link.href=url;
-    link.target='_blank';
+    if(url.endsWith('.zip'))link.download='';
+    else link.target='_blank';
     link.rel='noopener noreferrer';
     link.textContent=pick(ko,en);
     return link;
@@ -244,7 +250,6 @@ function showPage(){
 const labels = $$('[data-copy]');
 function drawLabels(){
   $('.school-mark').alt=local(w.campus);
-  $('[data-copy="workshopLink"]').href='https://snu-student-collective.pages.dev/'+pick('','en/')+'workshops/';
   $('.lead-intro a').href=pick('https://openai.com/ko-KR/student-collective/','https://openai.com/student-collective/');
   $('.language span').textContent=pick('EN','KO');
   $('.language').setAttribute('aria-label',pick('Switch to English','한국어로 전환'));

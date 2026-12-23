@@ -90,9 +90,17 @@
   }
 
   function drawLand(sp,cp){
-    // Increase the sampling density with the lens so coastlines stay sharp.
-    // Land data has one row per 0.05°. Never request a fractional row.
-    const level = Math.min(16,2**Math.round(Math.log2(zoom)));
+    // Blend adjacent sampling densities rather than replacing every dot at once.
+    const density=Math.min(4,Math.log2(zoom));
+    const level=2**Math.floor(density);
+    const blend=Math.max(0,Math.min(1,(density%1-.3)/.4));
+    if(blend<1)drawSamples(sp,cp,level,1-blend);
+    if(blend>0)drawSamples(sp,cp,level*2,blend);
+  }
+  function drawSamples(sp,cp,level,opacity){
+    // Only visit longitude ranges inside the visible spherical cap.
+    const cutoff=Math.sqrt(1-1/(zoom*zoom));
+    const center=(180+shortest(lon)/rad)*20;
     const step = 16/level;
     const middle = 1800+lat/rad*20;
     const reach = Math.asin(1/zoom)/rad*20;
@@ -104,22 +112,30 @@
       const phi=(j-1800)*rad/20;
       const cos=Math.cos(phi), sin=Math.sin(phi);
       const delta=7200/Math.max(1,Math.round(7200*cos/step));
+      const limit=(cutoff-sin*sp)/(cos*cp);
+      if(limit>=1)continue;
+      const half=Math.acos(Math.max(-1,limit))/rad*20;
       const edges=spans(j);
-      for(let k=0;k<edges.length;k+=2){
-        for(let i=Math.ceil(edges[k]/delta)*delta;i<edges[k+1];i+=delta){
-          const theta=(i/20-180)*rad-lon;
-          const depth=cos*Math.cos(theta);
-          const z=sin*sp+depth*cp;
-          if(z<=0)continue;
-          const x=cos*Math.sin(theta)*zoom, y=(depth*sp-sin*cp)*zoom;
-          if(x*x+y*y>1.01)continue;
-          const a=radius*Math.sqrt(Math.max(z,.16));
-          ctx.moveTo(x+a,y);
-          ctx.arc(x,y,a,0,Math.PI*2);
+      function sample(start,end){
+        for(let k=0;k<edges.length && edges[k]<end;k+=2){
+          const first=Math.ceil(Math.max(start,edges[k])/delta);
+          const last=Math.min(end,edges[k+1]);
+          for(let i=first*delta;i<last;i+=delta){
+            const theta=(i/20-180)*rad-lon;
+            const depth=cos*Math.cos(theta);
+            const z=sin*sp+depth*cp;
+            const x=cos*Math.sin(theta)*zoom, y=(depth*sp-sin*cp)*zoom;
+            const a=radius*Math.sqrt(Math.max(z,.16));
+            ctx.moveTo(x+a,y);
+            ctx.arc(x,y,a,0,Math.PI*2);
+          }
         }
       }
+      sample(center-half,center+half);
+      if(center<half)sample(center-half+7200,7200);
+      if(center+half>7200)sample(0,center+half-7200);
     }
-    ctx.fillStyle='rgba(235,251,255,.94)';
+    ctx.fillStyle='rgba(235,251,255,'+(.94*opacity)+')';
     ctx.fill();
   }
   const tokyo = campuses.find(c=>c[1]==='University of Tokyo');
@@ -150,15 +166,16 @@
     'Sungkyunkwan University':['성균관대','SKKU',1,2],
     KAIST:['KAIST','KAIST',1,3]
   };
+  const campusLinks=new Map();
   function drawKorea(points,size){
-    const home=points.find(p=>p.school===snu);
-    const centerX=home.x*.42, centerY=home.y*.42;
-    const spacing=Math.max(.31,84/size);
-    const offset=Math.max(.51,124/size);
+    // Keep the label columns inside the map, clear of the zoom controls.
+    // Each leader line starts at the actual projected campus coordinate.
+    const spacing=Math.max(.31,Math.min(.34,84/size));
+    const offset=.53;
     return points.map(({school,x,y})=>{
       const [ko,en,side,row]=koreanLabels[school[1]];
-      const left=centerX+side*offset;
-      const top=centerY+(row-1.5)*spacing;
+      const left=side*offset;
+      const top=(row-1.5)*spacing;
       ctx.beginPath();
       ctx.moveTo(x,y);
       ctx.lineTo(left,top);
@@ -173,7 +190,8 @@
       ctx.fillStyle='#ff6526';
       ctx.fill();
       ctx.stroke();
-      const a=document.createElement('a');
+      const a=campusLinks.get(school) || document.createElement('a');
+      campusLinks.set(school,a);
       a.className='campus-pin'+(side<0?' west':'');
       a.textContent=pick(ko,en);
       a.title=name(school)+' · Luma';
@@ -214,7 +232,8 @@
     drawLand(sp,cp);
     plus.disabled=zoom>=maxZoom;
     minus.disabled=zoom<=1;
-    detail=zoom>=6 && project(sites[0][1]) && Math.hypot(x,y)<.46;
+    detail=zoom>=6 && sites.some(([school,point])=>
+      school[0]==='KR' && project(point) && x*x+y*y<=1);
     const action=local(detail?w.zoomWorld:w.zoomKorea);
     if(view.lastElementChild.textContent!==action)view.lastElementChild.textContent=action;
     const groups = [], koreanPoints=[];
@@ -276,68 +295,100 @@
       return el;
     });
     if(detail)markers.push(...drawKorea(koreanPoints,size));
-    pins.replaceChildren(...markers);
+    // Stable nodes keep keyboard focus and pointer targets during gestures.
+    if(markers.length!==pins.childElementCount || markers.some((el,i)=>pins.children[i]!==el)){
+      pins.replaceChildren(...markers);
+    }
   }
 
   const pointers=new Map();
-  let gesture=null, timer, frame, zoomFrame, suppressClick=false;
+  let gesture=null, timer, animation, pendingDraw, suppressClick=false;
   const clampLat = angle=>Math.max(-1.5,Math.min(1.5,angle));
   const clampZoom = scale=>Math.max(1,Math.min(maxZoom,scale));
   const shortest = angle=>Math.atan2(Math.sin(angle),Math.cos(angle));
+  function requestDraw(){
+    if(!pendingDraw)pendingDraw=requestAnimationFrame(()=>{pendingDraw=null;draw()});
+  }
   function stopReturn(){
     clearTimeout(timer);
-    cancelAnimationFrame(frame);
+    cancelAnimationFrame(animation);
+    animation=null;
   }
   function scheduleReturn(){
-    stopReturn();
-    if(pointers.size || dialog.open || (lat===homeLat && lon===homeLon))return;
+    clearTimeout(timer);
+    if(pointers.size || dialog.open || animation || (lat===homeLat && lon===homeLon))return;
     timer=setTimeout(()=>{
       if(pointers.size||dialog.open||earth.querySelector('a:focus-visible,button:focus-visible'))return;
-      const fromLat=lat,delta=shortest(lon-homeLon);
-      const start=performance.now();
-      function glide(now){
-        const t=motion.matches?1:Math.min(1,Math.max(0,(now-start)/1000));
-        const weight=(1-t)*(1-t)*(1+2*t);
-        lat=homeLat+(fromLat-homeLat)*weight;
-        lon=homeLon+delta*weight;
-        draw();
-        if(t<1)frame=requestAnimationFrame(glide);
-      }
-      frame=requestAnimationFrame(glide);
+      returnHome(zoom,1000);
     },5000);
   }
-  function setView(scale,center=false){
+  function returnHome(scale,duration){
     stopReturn();
-    cancelAnimationFrame(zoomFrame);
+    const start=performance.now(),startZoom=zoom,fromLat=lat,delta=shortest(lon-homeLon);
+    // Pull back for long trips instead of spinning a magnified map.
+    const travel=Math.hypot(fromLat-homeLat,delta*Math.cos(homeLat));
+    const wide=Math.max(1,Math.min(scale,startZoom,1/Math.max(.001,travel)));
+    function glide(now){
+      const t=motion.matches?1:Math.min(1,Math.max(0,(now-start)/duration));
+      const u=t*t*(3-2*t);
+      lat=homeLat+(fromLat-homeLat)*(1-u);
+      lon=homeLon+delta*(1-u);
+      zoom=wide*(startZoom/wide)**((1-u)**2)*(scale/wide)**(u*u);
+      if(t===1){lat=homeLat;lon=homeLon;zoom=scale}
+      draw();
+      animation=t<1 ? requestAnimationFrame(glide) : null;
+    }
+    glide(start);
+  }
+  function setView(scale){
+    stopReturn();
     zoom=clampZoom(scale);
-    if(center){lat=homeLat;lon=homeLon}
     draw();
     scheduleReturn();
   }
-  function focusKorea(){
-    stopReturn();
-    cancelAnimationFrame(zoomFrame);
-    const start=performance.now(),startZoom=zoom,fromLat=lat,delta=shortest(lon-homeLon);
-    function focus(now){
-      const t=motion.matches?1:Math.min(1,Math.max(0,(now-start)/530));
-      const weight=(1-t)**3;
-      lat=homeLat+(fromLat-homeLat)*weight;
-      lon=homeLon+delta*weight;
-      zoom=koreaZoom*(startZoom/koreaZoom)**weight;
-      draw();
-      if(t<1)zoomFrame=requestAnimationFrame(focus);
-    }
-    focus(start);
-  }
+  function focusKorea(){returnHome(koreaZoom,600)}
   plus.onclick=()=>setView(zoom*2);
   minus.onclick=()=>setView(zoom/2);
-  view.onclick=()=>detail ? setView(1,true) : focusKorea();
+  view.onclick=()=>detail ? returnHome(1,560) : focusKorea();
+
+  // Invert the same orthographic projection used by the land and pins.
+  // Clamp near the limb, where tiny pointer movements span many degrees.
+  function surface(x,y,scale){
+    const box=earth.getBoundingClientRect();
+    let u=((x-box.left)*2/box.width-1)/scale;
+    let v=(1-(y-box.top)*2/box.height)/scale;
+    const factor=Math.max(1,Math.hypot(u,v)/.97);
+    u/=factor; v/=factor;
+    return {u,v,z:Math.sqrt(1-u*u-v*v)};
+  }
+  function anchorAt(x,y){
+    const {u,v,z}=surface(x,y,zoom);
+    const depth=z*Math.cos(lat)-v*Math.sin(lat);
+    return {sinLat:z*Math.sin(lat)+v*Math.cos(lat),lon:lon+Math.atan2(u,depth),behind:depth<0};
+  }
+  function placeAnchor(anchor,x,y,scale){
+    zoom=clampZoom(scale);
+    const {u,v,z}=surface(x,y,zoom);
+    let angle=Math.asin(Math.max(-1,Math.min(1,anchor.sinLat/Math.hypot(z,v))));
+    if(anchor.behind)angle=Math.sign(angle)*Math.PI-angle;
+    lat=clampLat(angle-Math.atan2(v,z));
+    lon=shortest(anchor.lon-Math.atan2(u,z*Math.cos(lat)-v*Math.sin(lat)));
+  }
   earth.addEventListener('wheel',e=>{
     const amount=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?earth.clientWidth:1);
     if(!amount || pointers.size || (zoom===1 && amount>0 && !e.ctrlKey))return;
     e.preventDefault();
+    stopReturn();
     const scale=clampZoom(zoom*Math.exp(-amount*(e.ctrlKey ? .014 : .005)));
-    setView(scale);
+    if(scale!==zoom){
+      if(e.target.closest('.campus-pin,.snu-tag,.pin.home')){
+        zoom=scale;
+      }else{
+        placeAnchor(anchorAt(e.clientX,e.clientY),e.clientX,e.clientY,scale);
+      }
+      requestDraw();
+    }
+    scheduleReturn();
   },{passive:false});
 
   function snapshot(){
@@ -350,11 +401,11 @@
   earth.addEventListener('pointerdown',e=>{
     if(e.button!==0 || pointers.size>=2)return;
     stopReturn();
-    cancelAnimationFrame(zoomFrame);
     suppressClick=pointers.size>0;
     pointers.set(e.pointerId,e);
     gesture=snapshot();
     if(pointers.size===2){
+      gesture.anchor=anchorAt(gesture.x,gesture.y);
       for(const id of pointers.keys())earth.setPointerCapture(id);
       earth.classList.add('dragging');
     }
@@ -374,14 +425,14 @@
       earth.setPointerCapture(e.pointerId);
       earth.classList.add('dragging');
     }
-    if(gesture.distance)zoom=clampZoom(gesture.zoom*current.distance/gesture.distance);
-    // A radian at the centre projects to one radius. East-west distances
-    // also shrink with latitude, so compensate without spinning at the poles.
-    const speed=2/(earth.clientWidth*zoom);
-    lon=gesture.lon-dx*speed/Math.max(.25,Math.cos(gesture.lat));
-    lat=clampLat(gesture.lat+dy*speed);
-    cancelAnimationFrame(frame);
-    frame=requestAnimationFrame(draw);
+    if(gesture.distance){
+      placeAnchor(gesture.anchor,current.x,current.y,gesture.zoom*current.distance/gesture.distance);
+    }else{
+      const speed=2/(earth.clientWidth*zoom);
+      lon=shortest(gesture.lon-dx*speed/Math.max(.25,Math.cos(gesture.lat)));
+      lat=clampLat(gesture.lat+dy*speed);
+    }
+    requestDraw();
   });
   function release(e){
     if(!pointers.delete(e.pointerId))return;
@@ -393,6 +444,12 @@
   }
   window.addEventListener('pointerup',release);
   window.addEventListener('pointercancel',release);
+  earth.addEventListener('lostpointercapture',e=>{
+    if(e.target===earth)release(e);
+  });
+  window.addEventListener('blur',()=>{
+    for(const pointer of pointers.values())release(pointer);
+  });
   earth.addEventListener('focusout',scheduleReturn);
   earth.addEventListener('pointermove',e=>{
     if(!gesture && e.target.closest('a,button') && e.pointerType==='mouse')scheduleReturn();

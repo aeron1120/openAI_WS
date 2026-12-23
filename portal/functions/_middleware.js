@@ -2,7 +2,7 @@
 // 서버 없는 정적 모드에서는 요청 시각에 맞는 페이지 묶음(dist/_v/<n>/)을 보여줍니다.
 // /_v/ 경로는 직접 열 수 없으므로, 아직 열리지 않은 자료의 페이지는 공개되지 않습니다.
 import { materialResponse } from '../src/materials-runtime.mjs';
-import { homepageAsset } from '../src/homepage.mjs';
+import { homepageAsset, publicDestination } from '../src/homepage.mjs';
 
 // /api/*는 수업 서버(Render)로 그대로 전달합니다. 같은 주소라 로그인 쿠키가 제3자 쿠키로 막히지 않습니다.
 // PROXY_SECRET 헤더는 포털을 거친 요청만 Render가 받도록 하는 공유 비밀값입니다(브라우저가 보낸 값은 덮어씀).
@@ -35,10 +35,16 @@ export function variantIndex(times, now) {
 
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
-  if (url.pathname === '/_v' || url.pathname.startsWith('/_v/')) return new Response('Not found', { status: 404 });
   if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return proxyApi(request, env, url);
   if (request.method !== 'GET' && request.method !== 'HEAD') return next();
 
+  const destination = publicDestination(url.pathname);
+  if (destination) return Response.redirect(new URL(destination, url).href, 302);
+  return servePortal({ request, env, next }, url);
+}
+
+export async function servePortal({ request, env, next }, url = new URL(request.url)) {
+  if (url.pathname === '/_v' || url.pathname.startsWith('/_v/')) return new Response('Not found', { status: 404 });
   const home = homepageAsset(url.pathname);
   if (home) return env.ASSETS.fetch(new Request(new URL(home, url), { method: request.method }));
 

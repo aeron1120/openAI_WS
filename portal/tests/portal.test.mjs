@@ -4,7 +4,8 @@ import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { buildSite, defaultContent, validateContent } from '../scripts/build.mjs';
-import { onRequest } from '../functions/_middleware.js';
+import { publicDestination } from '../src/homepage.mjs';
+import { onRequest, servePortal } from '../functions/_middleware.js';
 import { richText } from '../src/render.mjs';
 
 const clone = value => structuredClone(value);
@@ -116,7 +117,7 @@ test('every route, 404, sitemap and one page set per schedule window are built',
   assert.ok(await exists(path.join(outDir, '404.html')));
   const sitemap = await read('sitemap.xml');
   const privatePages = ['/learn/questions/', '/admin/'];
-  for (const page of pages.filter(p => !privatePages.includes(p))) assert.match(sitemap, new RegExp(`<loc>${defaultContent.site.url}${page}</loc>`));
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), [defaultContent.site.url + '/', defaultContent.site.url + '/en/']);
   for (const page of privatePages) {
     assert.doesNotMatch(sitemap, new RegExp(`${page}</loc>`));
     assert.match(await readFile(path.join(outDir, 'robots.txt'), 'utf8'), new RegExp(`Disallow: ${page}`));
@@ -200,7 +201,31 @@ test('both public homepages use the introduction independently of lesson setting
   }
 });
 
-test('the deployed function serves the page set for the request time and hides future pages', async t => {
+test('public bookmarks go straight to the redesigned section in the same language', async () => {
+  for (const [path, hash] of [
+    ['/recap/', 'recap'], ['/recap/ws1-1026/', 'recap/10-26'],
+    ['/recap/ax-hackathon-1031', 'recap/10-31'], ['/recap/ws2-1102/index.html', 'recap/11-02'],
+    ['/workshops/01/', 'recap/10-26'], ['/learn/02', 'recap/11-02'], ['/about/', 'leads'],
+    ['/workshops/03/', 'recap/12-20'], ['/workshops/04/', 'recap/12-20'],
+    ['/showcase/', 'recap/12-22'], ['/learn/', 'program'], ['/workshops/', 'program'],
+    ['/studio/', 'program'], ['/roadmap/index.html', 'program']
+  ]) {
+    for (const prefix of ['', '/en']) {
+      for (const method of ['GET', 'HEAD']) {
+        const origin = 'https://portal.test' + prefix;
+        const request = new Request(origin + path + '?source=old', { method });
+        const response = await onRequest({ request, env: {} });
+        assert.equal(response.status, 302);
+        assert.equal(response.headers.get('location'), origin + '/#' + hash);
+      }
+    }
+  }
+  for (const path of ['/admin/', '/api/me', '/downloads/workshop2-site.zip', '/workshops/01/event.ics', '/slides/01/page.jpg']) {
+    assert.equal(publicDestination(path), null);
+  }
+});
+
+test('the underlying asset handler serves scheduled materials and hides future pages', async t => {
   const { outDir } = await build(t);
   const env = {
     ASSETS: {
@@ -214,7 +239,7 @@ test('the deployed function serves the page set for the request time and hides f
   const get = async (pathname, now) => {
     t.mock.timers.enable({ apis: ['Date'], now });
     try {
-      const response = await onRequest({ request: new Request(`https://example.test${pathname}`), env, next: () => new Response('root', { status: 299 }) });
+      const response = await servePortal({ request: new Request(`https://example.test${pathname}`), env, next: () => new Response('root', { status: 299 }) });
       return { status: response.status, body: await response.text(), location: response.headers.get('Location') };
     } finally {
       t.mock.timers.reset();
