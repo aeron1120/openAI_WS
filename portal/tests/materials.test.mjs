@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { buildSite, defaultContent } from '../scripts/build.mjs';
-import { onRequest } from '../functions/_middleware.js';
+import { onRequest, servePortal } from '../functions/_middleware.js';
 
 test('saved release controls pages, lesson, slides and examples together without a rebuild', async t => {
   const outDir = await mkdtemp(path.join(os.tmpdir(), 'portal-materials-'));
@@ -35,7 +35,15 @@ test('saved release controls pages, lesson, slides and examples together without
       catch { return new Response('missing', { status: 404 }); }
     }
   } };
-  const get = (route, method = 'GET') => onRequest({ request: new Request(`https://portal.test${route}`, { method }), env, next: () => new Response('unsafe fallback', { status: 299 }) });
+  // Public page bookmarks redirect before the content service is consulted.
+  // Exercise its release logic directly for archived pages and through the
+  // complete request path for all files, examples and admin tools.
+  const get = (route, method = 'GET') => {
+    const handler = ['/learn/', '/learn/02/', '/workshops/02/', '/en/workshops/02/'].includes(route) ? servePortal : onRequest;
+    return handler({ request: new Request(`https://portal.test${route}`, { method }), env, next: () => new Response('unsafe fallback', { status: 299 }) });
+  };
+  const bookmark = new Request('https://portal.test/learn/02/');
+  assert.equal((await onRequest({ request: bookmark, env })).headers.get('location'), 'https://portal.test/#recap/11-02');
   const calendar = await get('/workshops/04/event.ics');
   assert.equal(calendar.status, 200);
   assert.match(await calendar.text(), /DTSTART;VALUE=DATE:20261220/);

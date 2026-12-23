@@ -253,8 +253,8 @@ const wording = {
     en: `Publishing a website`
   },
   launchText: {
-    ko: `첫 워크숍에서 만든 웹사이트를 다른 사람도 열 수 있도록 공개했습니다. 기존 프로젝트가 없는 참가자는 캠퍼스 모임 예제로 같은 과정을 실습했습니다.`,
-    en: `Students published the websites they had built in the first workshop. Anyone joining for the first time could follow along with a sample campus meetup site.`
+    ko: `첫 워크숍에서 만든 웹사이트를 다른 사람도 열 수 있도록 공개했습니다. 처음 참가한 학생들은 캠퍼스 모임 사이트를 수정해 각자의 주소로 공개했습니다.`,
+    en: `Students published the websites they had built in the first workshop. First-time participants customized a campus meetup site and published it at their own URL.`
   },
 
   // 12.20   대학전쟁: AI Game Build
@@ -417,13 +417,17 @@ const wording = {
     ko: `Recap`,
     en: `Recap`
   },
-  courseLink: {
-    ko: `수업 듣기`,
-    en: `Lessons (KO)`
+  buildTitle: {
+    ko: `직접 만들기`,
+    en: `Build your own`
   },
-  workshopLink: {
-    ko: `워크숍 자료`,
-    en: `Workshop materials`
+  buildApp: {
+    ko: `예제 앱을 동아리 모임 앱으로 바꿔 봅니다. 지도에 모임 장소를 표시하고, 비가 오는 날에는 실내 장소를 추천하는 기능을 추가합니다.`,
+    en: `Start with the web app files and make a meetup planner for your club. Pin the meeting spot on a map, then suggest an indoor alternative when it rains.`
+  },
+  buildSite: {
+    ko: `예제 사이트에 다음 모임의 시간과 장소를 넣고 신청 버튼을 연결합니다. 공개한 주소를 친구에게 보내 휴대폰에서도 신청할 수 있는지 확인합니다.`,
+    en: `Add your next meetup’s time, location and RSVP link to the starter site. Publish it and send the link to a friend to try on their phone.`
   },
   footerLink: {
     ko: `소개로`,

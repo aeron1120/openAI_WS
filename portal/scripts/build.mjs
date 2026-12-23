@@ -11,7 +11,7 @@ import { ws1Practice } from '../content/practice-pages.mjs';
 import { ws2Practice } from '../content/practice-pages-ws2.mjs';
 import { recaps } from '../content/recap.mjs';
 import { learnMap } from '../content/learn-map.mjs';
-import { layout } from '../src/layout.mjs';
+import { publicDestination } from '../src/homepage.mjs';
 import { isUsableUrl, inlineLinkUrls } from '../src/render.mjs';
 import { icsFile } from '../src/calendar.mjs';
 import * as pages from '../src/pages.mjs';
@@ -209,7 +209,10 @@ async function writePages(dir, content, assets, translator = createTranslator(en
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, icsFile({ uid: `workshop-${w.slug}@${new URL(content.site.url).host}`, title: pages.eventTitle(w), event: w.event, details: pages.eventDetails(content.site, w), url: `${content.site.url}/workshops/${w.slug}/`, now: content.now }));
   }
-  await writeFile(path.join(dir, '404.html'), layout({ site: content.site, content, path: '/404', title: '페이지를 찾을 수 없어요', description: content.site.description, body: String(pages.notFoundPage()), assets }));
+  await writeFile(path.join(dir, '404.html'), `<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width"><title>OpenAI Student Collective | SNU</title>
+<main style="font:1.2rem system-ui;margin:12vh 8vw"><h1>OpenAI<br>Student Collective</h1>
+<p>페이지를 찾을 수 없습니다. · Page not found</p><a href="/">서울대학교</a> · <a href="/en/">SNU</a></main></html>`);
   await copyMaterials(dir, content);
   return written;
 }
@@ -255,7 +258,7 @@ async function writeIntroduction(out, siteUrl) {
   <meta property="og:title" content="OpenAI Student Collective | SNU">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${new URL('/og.png?v=2', siteUrl)}">
+  <meta property="og:image" content="${new URL('/introduction/assets/share.png', siteUrl)}">
   <meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'ko_KR'}">
   <link rel="alternate" hreflang="ko" href="${new URL('/', siteUrl)}">
   <link rel="alternate" hreflang="en" href="${new URL('/en/', siteUrl)}">
@@ -303,7 +306,7 @@ export async function buildSite({ outDir = path.join(portal, 'dist'), content = 
   }));
 
   // 로그인해야 쓰는 개인 화면(내 질문·운영진)은 검색에 내보내지 않습니다.
-  const listed = written.filter(p => !PRIVATE_PATHS.includes(p));
+  const listed = written.filter(p => !PRIVATE_PATHS.includes(p) && !publicDestination(p));
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(p => `  <url><loc>${content.site.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
   await writeFile(path.join(out, 'sitemap.xml'), sitemap);
   await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n${PRIVATE_PATHS.map(p => `Disallow: ${p}\n`).join('')}Sitemap: ${content.site.url}/sitemap.xml\n`);
