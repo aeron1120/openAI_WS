@@ -30,6 +30,7 @@ const events = [
       ['웹앱 파일 (ZIP)','Web app starter (ZIP)',new URL('web-app-starter.zip',photoRoot).href]] },
   { day:'10-31', picker:w.hackathonPicker, category:w.hackathonCategory, title:w.hackathonTitle, intro:w.hackathonText,
     photos:[['ax-hackathon-1031.jpg',w.hackathonAlt]],
+    trackIntro:w.hackathonTracks,
     rows:[['식자재 발주','Ingredient orders',w.orders],['매장 운영','Store operations',w.operations]] },
   { day:'11-02', picker:w.launchPicker, category:w.launchCategory, title:w.launchTitle, intro:w.launchText,
     rows:[['첫 배포','First deployment',w.launchDetail],['수정과 복구','Updates and recovery',w.previewDetail]],
@@ -41,8 +42,13 @@ const events = [
     rows:[['게임 개발과 멘토링','Development and mentoring',w.battleDetail],['심사와 결선','Judging and finals',w.finals],['공동 주최 및 협력','Event partners',w.battleHosts]] },
   { day:'12-22', picker:w.exhibitionPicker, category:w.exhibitionCategory, title:w.exhibitionTitle, intro:w.exhibitionText,
     photos:[3,1,5,4,6,2].map(n=>['showcase-'+n+'.jpg',w['showPhoto'+n],[2,4].includes(n)?'portrait':'landscape']),
-    rows:[['꽁밥 캠퍼스','Kkongbap Campus',w.campusProject],['BULKER SUCKER','BULKER SUCKER',w.gameProject],['강연과 교류','Talks and networking',w.exhibitionDetail]],
-    links:[[w.projectName.ko,w.projectName.en,'https://bulkersucker.vercel.app/']] }
+    rows:[
+      ['꽁밥 캠퍼스','Kkongbap Campus',w.campusProject,w.campusDemo,'https://kkongbap.pages.dev/'],
+      ['Circuit Horizon','Circuit Horizon',w.circuitProject],
+      ['SPACE VENETIA','SPACE VENETIA',w.spaceProject],
+      ['BULKER SUCKER','BULKER SUCKER',w.gameProject,w.projectName,'https://bulkersucker.vercel.app/'],
+      ['강연과 교류','Talks and networking',w.exhibitionDetail]
+    ] }
 ];
 function drawPrograms() {
   const icons = ['code','studio','stage'];
@@ -156,30 +162,46 @@ function selectEvent(i) {
   $('.prev').disabled = i===0;
   $('.next').disabled = i===events.length-1;
   $('.position').textContent='0'+(i+1)+' / 0'+events.length;
-  const {day,category,title,intro,photos,rows,build,links=[]}=events[i];
+  const {day,category,title,intro,photos,trackIntro,rows,build,links=[]}=events[i];
   const displayDate=new Date('2026-'+day+'T12:00:00').toLocaleDateString(pick('ko-KR','en-US'),{month:'long',day:'numeric',year:'numeric'});
   if(changed)photoIndex=0;
   if(isRecap() && (location.hash!=='#recap' || i!==0)){
     history.replaceState(history.state,'','#recap/'+day);
   }
   drawPhotos(photos);
+  if(trackIntro){
+    const summary=document.createElement('p');
+    summary.textContent=local(trackIntro);
+    $('.media').append(summary);
+  }
   $('.meta').textContent = displayDate+'   ·   '+local(category);
   $('.story h2').textContent=local(title);
   $('.story p').textContent=local(intro);
-  $('.story-details').replaceChildren(...rows.map(([ko,en,body])=>{
+  $('.story-details').replaceChildren(...rows.map(([ko,en,body,action,url],index)=>{
     const row=document.createElement('div');
     const label=document.createElement('dt');
     const text=document.createElement('dd');
     label.textContent=pick(ko,en);
     text.textContent=local(body);
+    if(trackIntro){
+      const track=document.createElement('small');
+      track.textContent=pick('트랙 ','Track ')+(index+1);
+      label.prepend(track);
+    }
+    if(url){
+      const demo=document.createElement('a');
+      demo.href=url;
+      demo.target='_blank';
+      demo.rel='noopener noreferrer';
+      demo.textContent=local(action);
+      text.append(demo);
+    }
     row.append(label,text);
     return row;
   }));
   $('.build').hidden=!build;
   $('.build p').textContent=build ? local(build) : '';
-  $('.project-links').replaceChildren();
-  $('.build .resources').replaceChildren();
-  $(build ? '.build .resources' : '.project-links').replaceChildren(...links.map(([ko,en,url])=>{
+  $('.build .resources').replaceChildren(...links.map(([ko,en,url])=>{
     const link=document.createElement('a');
     link.href=url;
     if(url.endsWith('.zip'))link.download='';
