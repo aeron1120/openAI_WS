@@ -1,6 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-let english = false;
+const photoRoot = new URL('assets/', document.currentScript.src);
+let english = document.documentElement.lang === 'en';
 const pick = (ko, en) => english ? en : ko;
 if (typeof wording === 'undefined') {
   document.documentElement.classList.remove('opening');
@@ -121,7 +122,7 @@ function drawPhotos(photos=[]) {
   strip.setAttribute('aria-label',pick('현장 사진','Event photos'));
   function choose(n){
     photoIndex=n;
-    main.src='assets/'+photos[n][0];
+    main.src=new URL(photos[n][0],photoRoot).href;
     main.alt=local(photos[n][1]);
     main.classList.toggle('portrait',photos[n][2]==='portrait');
     Array.from(strip.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===n));
@@ -133,7 +134,7 @@ function drawPhotos(photos=[]) {
       button.type='button';
       button.setAttribute('aria-label',(n+1)+' / '+photos.length+' · '+local(description));
       const thumb=new Image();
-      thumb.src='assets/'+file;
+      thumb.src=new URL(file,photoRoot).href;
       thumb.alt='';
       button.append(thumb);
       button.onclick=()=>choose(n);
@@ -243,6 +244,10 @@ function showPage(){
 const labels = $$('[data-copy]');
 function drawLabels(){
   $('.school-mark').alt=local(w.campus);
+  $('[data-copy="workshopLink"]').href='https://snu-student-collective.pages.dev/'+pick('','en/')+'workshops/';
+  $('.lead-intro a').href=pick('https://openai.com/ko-KR/student-collective/','https://openai.com/student-collective/');
+  $('.language span').textContent=pick('EN','KO');
+  $('.language').setAttribute('aria-label',pick('Switch to English','한국어로 전환'));
   for (const el of labels) {
     const pair = w[el.dataset.copy];
     el.textContent = el.hasAttribute('data-reverse') ? pick(pair.en,pair.ko) : local(pair);
@@ -252,9 +257,9 @@ drawLabels();
 $('.language').onclick=()=>{
   english=!english;
   document.documentElement.lang=pick('ko','en');
-  $('.lead-intro a').href=pick('https://openai.com/ko-KR/student-collective/','https://openai.com/student-collective/');
-  $('.language span').textContent=pick('EN','KO');
-  $('.language').setAttribute('aria-label',pick('Switch to English','한국어로 전환'));
+  if (location.protocol !== 'file:' && ['/', '/en/'].includes(location.pathname)) {
+    history.replaceState(history.state, '', pick('/', '/en/') + location.search + location.hash);
+  }
   drawLabels();
   drawPrograms();
   drawDates();

@@ -5,9 +5,10 @@ import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { buildSite } from './build.mjs';
+import { homepageAsset } from '../src/homepage.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.vtt': 'text/vtt' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.vtt': 'text/vtt' };
 
 async function isFile(file) {
   try { return (await stat(file)).isFile(); } catch { return false; }
@@ -17,7 +18,8 @@ async function isFile(file) {
 const now = process.env.PORTAL_NOW ? Date.parse(process.env.PORTAL_NOW) : Date.now();
 await buildSite({ now });
 const server = createServer(async (req, res) => {
-  const { pathname } = new URL(req.url, 'http://localhost');
+  const url = new URL(req.url, 'http://localhost');
+  const pathname = homepageAsset(url.pathname) ?? url.pathname;
   if (pathname.startsWith('/_v/')) { res.writeHead(404); res.end(); return; }
   const file = path.join(dist, decodeURIComponent(pathname));
   if (!file.startsWith(dist)) { res.writeHead(400); res.end(); return; }

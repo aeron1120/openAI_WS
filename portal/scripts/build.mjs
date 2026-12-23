@@ -232,6 +232,38 @@ async function copyMaterials(dir, content) {
 }
 
 // now: 미리보기 기준 시각(기본 지금). 배포 사이트는 functions/_middleware.js가 요청 시각에 맞는 묶음을 고릅니다.
+async function writeIntroduction(out, siteUrl) {
+  const source = path.join(repoRoot, 'snu-preview');
+  const dest = path.join(out, 'introduction');
+  await mkdir(path.join(dest, 'en'), { recursive: true });
+  await cp(path.join(source, 'assets'), path.join(dest, 'assets'), { recursive: true });
+  for (const file of ['style.css', 'wording.js', 'preview.js', 'globe.js', 'campuses.js']) {
+    await copyFile(path.join(source, file), path.join(dest, file));
+  }
+  // Keep anchor links on the visible page, even when serving the English entry.
+  const template = (await readFile(path.join(source, 'index.html'), 'utf8'))
+    .replace(/(src|href)="(?!#|\/|[a-z]+:)([^"]+)"/gi, '$1="/introduction/$2"');
+  for (const lang of ['ko', 'en']) {
+    const folder = lang === 'en' ? 'en' : '';
+    const canonical = new URL(folder ? '/en/' : '/', siteUrl);
+    const description = lang === 'en'
+      ? 'Explore AI workshops, Studio Hours and projects by students at Seoul National University.'
+      : '서울대학교 OpenAI Student Collective의 워크숍, 공동 작업 세션과 학생 프로젝트를 소개합니다.';
+    const html = template.replace('lang="ko"', 'lang="' + lang + '"')
+      .replace('</head>', `  <link rel="canonical" href="${canonical}">
+  <meta name="description" content="${description}">
+  <meta property="og:title" content="OpenAI Student Collective | SNU">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${new URL('/og.png?v=2', siteUrl)}">
+  <meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'ko_KR'}">
+  <link rel="alternate" hreflang="ko" href="${new URL('/', siteUrl)}">
+  <link rel="alternate" hreflang="en" href="${new URL('/en/', siteUrl)}">
+</head>`);
+    await writeFile(path.join(dest, folder, 'index.html'), html);
+  }
+}
+
 export async function buildSite({ outDir = path.join(portal, 'dist'), content = defaultContent, now = Date.now() } = {}) {
   validateContent(content);
   const out = path.resolve(outDir);
@@ -248,6 +280,7 @@ export async function buildSite({ outDir = path.join(portal, 'dist'), content = 
   await writeFile(path.join(out, 'main.js'), js);
   for (const [name, text] of Object.entries(extra)) await writeFile(path.join(out, name), text);
   await cp(path.join(portal, 'public'), out, { recursive: true });
+  await writeIntroduction(out, content.site.url);
 
   // 루트: 빌드 시각 기준 화면(미리보기, 그리고 함수가 실패했을 때의 안전한 기본값)
   const translator = createTranslator(english);
@@ -266,7 +299,7 @@ export async function buildSite({ outDir = path.join(portal, 'dist'), content = 
   await writeFile(path.join(out, '_routes.json'), JSON.stringify({
     version: 1,
     include: ['/*'],
-    exclude: ['/styles.css', '/main.js', '/home.js', '/learn.js', '/questions.js', '/admin.js', '/favicon.svg', '/og.png', '/images/*', '/downloads/*', '/sitemap.xml', '/robots.txt']
+    exclude: ['/introduction/*', '/styles.css', '/main.js', '/home.js', '/learn.js', '/questions.js', '/admin.js', '/favicon.svg', '/og.png', '/images/*', '/downloads/*', '/sitemap.xml', '/robots.txt']
   }));
 
   // 로그인해야 쓰는 개인 화면(내 질문·운영진)은 검색에 내보내지 않습니다.

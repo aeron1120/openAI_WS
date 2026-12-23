@@ -417,6 +417,14 @@ const wording = {
     ko: `Recap`,
     en: `Recap`
   },
+  courseLink: {
+    ko: `수업 듣기`,
+    en: `Lessons (KO)`
+  },
+  workshopLink: {
+    ko: `워크숍 자료`,
+    en: `Workshop materials`
+  },
   footerLink: {
     ko: `소개로`,
     en: `Back to intro`
