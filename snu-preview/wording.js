@@ -305,11 +305,6 @@ const wording = {
     en: `Speakers from OpenAI Korea and Samsung Electronics gave talks. Students hosted project booths and met speakers and fellow attendees during the networking session.`
   },
 
-  projectName: {
-    ko: `BULKER SUCKER 플레이`,
-    en: `Play BULKER SUCKER`
-  },
-
   firstAppDetail: {
     ko: `참가자들은 노트북에서 예제 앱을 실행한 뒤 Codex로 화면 구성과 문구를 바꿨습니다. 이어 로그인, 지도, 날씨 중 각자의 서비스에 필요한 기능을 연결했습니다.`,
     en: `Participants ran a starter app locally, used Codex to change its layout and copy, then added sign-in, maps or weather to suit their idea.`
