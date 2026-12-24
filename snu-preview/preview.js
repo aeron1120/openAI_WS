@@ -46,7 +46,7 @@ const events = [
       ['꽁밥 캠퍼스','Kkongbap Campus',w.campusProject,w.campusDemo,'https://kkongbap.pages.dev/'],
       ['Circuit Horizon','Circuit Horizon',w.circuitProject],
       ['SPACE VENETIA','SPACE VENETIA',w.spaceProject],
-      ['BULKER SUCKER','BULKER SUCKER',w.gameProject,w.projectName,'https://bulkersucker.vercel.app/'],
+      ['BULKER SUCKER','BULKER SUCKER',w.gameProject],
       ['강연과 교류','Talks and networking',w.exhibitionDetail]
     ] }
 ];
