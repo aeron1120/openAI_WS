@@ -16,10 +16,12 @@ const w = wording;
 const local = pair => english ? pair.en : pair.ko;
 
 const programs = [
-  [w.workshopName,w.workshopRate,w.workshopText,'10-26'],
-  [w.studioName,w.studioRate,w.studioText,null],
-  [w.showcaseName,w.showcaseRate,w.showcaseText,'12-22']
+  {icon:'code', title:w.workshopName, rate:w.workshopRate, description:w.workshopText, action:w.navRecap, href:'#recap/10-26'},
+  {icon:'studio', title:w.studioName, rate:w.studioRate, description:w.studioText, action:w.calendar, href:$('.hero .more').href},
+  {icon:'stage', title:w.showcaseName, rate:w.showcaseRate, description:w.showcaseText, action:w.navRecap, href:'#recap/12-22'},
+  {icon:'people', title:w.communityName, description:w.communityText, action:w.communityAction, href:w.communityUrl, id:'community'}
 ];
+$('footer [data-copy="joinChat"]').href=w.communityUrl;
 const slides = id => ['워크숍 슬라이드','View slides','https://docs.google.com/presentation/d/'+id+'/edit?usp=sharing'];
 const events = [
   { day:'10-26', summary:w.firstSummary, venue:w.campusRoom, category:w.firstAppCategory, title:w.firstAppTitle, intro:w.firstAppText,
@@ -33,6 +35,7 @@ const events = [
     trackIntro:w.hackathonTracks,
     rows:[['식자재 발주','Ingredient orders',w.orders],['매장 운영','Store operations',w.operations]] },
   { day:'11-02', summary:w.siteSummary, venue:w.campusRoom, category:w.launchCategory, title:w.launchTitle, intro:w.launchText,
+    photos:[['ws2-1102-students.jpg',w.launchAlt]],
     rows:[['첫 배포','First deployment',w.launchDetail],['수정과 복구','Updates and recovery',w.previewDetail]],
     build:w.buildSite,
     links:[slides('1N_guFeYU5IbLcgVMR8LI8MYdEZup9dK0gm32qI8W4kE'),
@@ -41,7 +44,7 @@ const events = [
     photos:[['game-build-teams.jpg',w.battleAlt],['game-build-opening.jpg',w.battleOpen],['game-build-group.jpg',w.battleGroup]],
     rows:[['게임 개발과 멘토링','Development and mentoring',w.battleDetail],['심사와 결선','Judging and finals',w.finals],['공동 주최 및 협력','Event partners',w.battleHosts]] },
   { day:'12-22', summary:w.showSummary, venue:w.showRoom, category:w.exhibitionCategory, title:w.exhibitionTitle, intro:w.exhibitionText,
-    photos:[3,1,5,4,6,2].map(n=>['showcase-'+n+'.jpg',w['showPhoto'+n],[2,4].includes(n)?'portrait':'landscape']),
+    photos:[3,1,5,6].map(n=>['showcase-'+n+'.jpg',w['showPhoto'+n]]),
     projects:[
       ['꽁밥 캠퍼스','Kkongbap Campus',w.campusProject,w.campusDemo,'https://kkongbap.pages.dev/'],
       ['Circuit Horizon','Circuit Horizon',w.circuitProject],
@@ -73,7 +76,6 @@ function reveal(element, distance=10) {
   ], {duration:330,easing:'cubic-bezier(.2,.7,.2,1)'});
 }
 const archive=$('#archive'), story=$('.story'), menu=$('.mobile-menu');
-const calendar=$('.hero .more').href;
 const hashFor=event=>'#recap/'+event.day;
 const eventAt=()=>events.find(e=>hashFor(e)===location.hash);
 const recapOpen=()=>location.hash==='#recap'||!!eventAt();
@@ -116,10 +118,8 @@ function setTitle(node,event){
 function eventLink(event,featured=false){
   const link=el('a',featured?'feature':'entry');
   link.href=hashFor(event);
-  const body=el('div','event-text');
   const title=el(featured?'h3':'h2');
   setTitle(title,event);
-  const category=el('span','category',local(event.category));
   const picture=el('div','picture');
   if(event.photos){
     const [src,desc]=event.photos[0];
@@ -132,61 +132,59 @@ function eventLink(event,featured=false){
     picture.textContent='</>';
   }
   if(featured){
-    const meta=el('div','byline');
-    meta.append(dateOf(event),category);
-    body.append(meta,title,el('p','',local(event.summary)));
-    link.append(picture,body);
+    link.append(picture,title);
   }else{
-    body.append(category,title,el('p','',local(event.summary)));
+    const body=el('div','event-text');
+    body.append(el('span','category',local(event.category)),title,el('p','',local(event.summary)));
     link.append(dateOf(event),body,picture);
   }
   return link;
 }
 
-const figures=[[83,w.figureAX],[55,w.figureTeams],[44,w.figureGames],[5,w.figureDemos]];
-const counter=new IntersectionObserver(entries=>{
-  for(const item of entries){
-    if(!item.isIntersecting)continue;
-    counter.unobserve(item.target);
-    if(motion.matches)continue;
-    const start=performance.now();
-    const numbers=$$('.figures dd');
-    function tick(now){
-      const t=Math.max(0,Math.min(1,(now-start)/850));
-      numbers.forEach((node,i)=>node.textContent=Math.round(figures[i][0]*(1-(1-t)**3)));
-      if(t<1)requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
+function drawRegistrations(){
+  const counts=Object.values(w.recapCounts);
+  const total=counts.reduce((sum,item)=>sum+item.count,w.otherRegistrations.count);
+  const eventCount=counts.length+w.otherRegistrations.events;
+  const registrations=$('.registration-total');
+  for(const [node,value,unit] of [[registrations,total,'명'],[$('.event-total'),eventCount,'회']]){
+    const figure=el('span','figure');
+    figure.append(el('span','count',String(value)));
+    node.replaceChildren(figure);
+    if(!english)node.append(el('span','unit',unit));
   }
-});
+  $('.numbers').classList.toggle('pending',!numbersSeen&&!motion.matches);
+  if(!numbersSeen)numberObserver.observe(registrations);
+}
 function drawHome(){
   $('.features').replaceChildren(...['12-20','12-22','10-31'].map(day=>eventLink(events.find(e=>e.day===day),true)));
   $('.index-list').replaceChildren(...events.map(e=>eventLink(e)));
-  if(!$('.figures').children.length){
-    for(const [n] of figures){
-      const group=el('div');
-      group.append(el('dt'),el('dd','',String(n)));
-      $('.figures').append(group);
-    }
-    counter.observe($('.figures'));
-  }
-  $$('.figures dt').forEach((node,i)=>node.textContent=local(figures[i][1]));
-  $('.programs').replaceChildren(...programs.map(([title,rate,description,day],i)=>{
+  drawRegistrations();
+  $('.programs').replaceChildren(...programs.map(({icon,title,rate,description,action,href,id})=>{
     const line=el('article');
+    if(id)line.id=id;
     const heading=el('div');
     const mark=el('span','program-symbol');
-    mark.innerHTML='<svg aria-hidden="true" class="icon"><use href="#'+['code','studio','stage'][i]+'"/></svg>';
+    mark.innerHTML='<svg aria-hidden="true" class="icon"><use href="#'+icon+'"/></svg>';
     heading.append(mark,el('h3','',local(title)));
-    const rateText=el('b','',local(rate));
     const text=el('p','',local(description));
-    const action=el('a','inline',local(day?w.navRecap:w.calendar));
-    if(day)action.href='#recap/'+day;
-    else {action.href=calendar;action.target='_blank';action.rel='noopener noreferrer'}
-    line.append(heading,rateText,text,action);
+    const link=el('a',id==='community'?'solid':'inline',local(action));
+    link.href=href;
+    if(id){
+      text.id=id+'-description';
+      link.setAttribute('aria-describedby',text.id);
+    }
+    if(!href.startsWith('#')){link.target='_blank';link.rel='noopener noreferrer'}
+    line.append(heading);
+    if(rate)line.append(el('b','',local(rate)));
+    line.append(text,link);
     return line;
   }));
   $('.lead-intro a').href=$('.official').href=pick('https://openai.com/ko-KR/student-collective/','https://openai.com/student-collective/');
-  $('#contact a').href='mailto:'+$$('.lead-email').map(a=>a.textContent.trim()).join(',')+'?subject='+encodeURIComponent(local(w.subject));
+  const to=$$('.profiles .lead-email').map(link=>link.pathname).join(',');
+  const subject=encodeURIComponent(local(w.subject));
+  $('#inquiry .email-app').href='mailto:'+to+'?subject='+subject;
+  $('#inquiry .webmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+subject;
+  $('#inquiry .dismiss').setAttribute('aria-label',local(w.closeInquiry));
 }
 const viewer=el('dialog','viewer');
 const closeView=el('button','close-view','×');
@@ -196,8 +194,10 @@ document.body.append(viewer);
 closeView.onclick=()=>viewer.close();
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
 let photoIndex=0;
-function drawPhotos(photos=[]){
+function drawPhotos(event){
+  const photos=event.photos||[];
   const media=$('.media');
+  media.classList.toggle('showcase',event.day==='12-22');
   media.replaceChildren();
   media.hidden=!photos.length;
   if(!photos.length)return;
@@ -217,7 +217,6 @@ function drawPhotos(photos=[]){
     photoIndex=n;
     image.src=strip.children[n].firstChild.src;
     image.alt=local(photos[n][1]);
-    image.classList.toggle('portrait',photos[n][2]==='portrait');
     main.setAttribute('aria-label',local(w.openPhoto)+' · '+image.alt);
     [...strip.children].forEach((button,i)=>button.setAttribute('aria-pressed',i===n));
     if(viewer.open){enlarged.src=image.src;enlarged.alt=image.alt;viewer.setAttribute('aria-label',image.alt)}
@@ -234,12 +233,17 @@ function drawPhotos(photos=[]){
   media.append(main);
   if(photos.length>1)media.append(strip);
   choose(photoIndex);
+  function navigate(e){
+    if(photos.length<2||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const offset=e.key==='ArrowLeft'?-1:1;
+    const n=e.key==='Home'?0:e.key==='End'?photos.length-1:(photoIndex+photos.length+offset)%photos.length;
+    choose(n);
+    if(strip.contains(e.target))strip.children[n].focus({preventScroll:true});
+  }
+  media.onkeydown=viewer.onkeydown=navigate;
 }
-viewer.onkeydown=e=>{
-  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-  const buttons=$$('.photo-picker button');
-  if(buttons.length)buttons[(photoIndex+buttons.length+(e.key==='ArrowLeft'?-1:1))%buttons.length].click();
-};
 
 function drawEvent(event){
   const index=events.indexOf(event);
@@ -252,7 +256,7 @@ function drawEvent(event){
   if(event.venue)$('.meta').append(el('span','',local(event.venue)));
   setTitle($('.story h1'),event);
   $('.intro-text').textContent=local(event.intro);
-  drawPhotos(event.photos);
+  drawPhotos(event);
   $('.track-intro').hidden=!event.trackIntro;
   $('.track-intro').textContent=event.trackIntro?local(event.trackIntro):'';
   $('.exhibits').hidden=!event.projects;
@@ -291,7 +295,12 @@ document.addEventListener('click',e=>{
   const hash=anchor.getAttribute('href');
   if(!hash?.startsWith('#'))return;
   if(hash===location.hash){e.preventDefault();showPage();return}
-  // Keep native navigation for individual stories and the event archive.
+  // The home and archive panels are hidden until hashchange, too late for native scroll restoration.
+  if(hash.startsWith('#recap') && anchor.closest('#intro,#archive')){
+    const index=$$('main a[href]').filter(a=>a.hash===hash).indexOf(anchor);
+    const returnTo={hash,index,top:anchor.getBoundingClientRect().top};
+    history.replaceState({...history.state,returnTo},'');
+  }
   if(!recapOpen() && !hash.startsWith('#recap')){
     e.preventDefault();
     history.pushState(null,'',hash);
@@ -301,8 +310,33 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&$('nav.open')){toggleMenu(false);menu.focus()}
 });
+// Follow the reading position on touch and keyboard scroll. A mouse can also
+// highlight either statement without making the static text act like a button.
+const statements=$('.statements');
+const [mission,vision]=statements.querySelectorAll('article');
+let reading=null;
+function emphasize(row){
+  if(row===reading)return;
+  reading?.classList.remove('reading');
+  reading=row;
+  reading?.classList.add('reading');
+}
+function followStatements(){
+  if(motion.matches||recapOpen())return emphasize(null);
+  const area=statements.getBoundingClientRect();
+  if(area.top>innerHeight*.78||area.bottom<innerHeight*.22)return emphasize(null);
+  const first=mission.getBoundingClientRect();
+  const readingLine=Math.min(innerHeight*.4,first.height+60);
+  emphasize(first.bottom>readingLine?mission:vision);
+}
+statements.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse'&&!motion.matches)emphasize(e.target.closest('article'));
+});
+statements.addEventListener('pointerleave',followStatements);
+motion.addEventListener('change',followStatements);
 const navLinks=$$('nav a');
 function markSection(){
+  followStatements();
   let current='#home';
   if(recapOpen())current='#recap';
   else for(const node of $$('#intro > section')){
@@ -314,8 +348,18 @@ function markSection(){
     else a.removeAttribute('aria-current');
   }
 }
-function showPage(languageOnly=false){
+function returnToLink(saved){
+  if(!saved)return false;
+  const anchor=$$('main a[href]').filter(a=>a.hash===saved.hash)[saved.index];
+  if(!anchor?.getClientRects().length)return false;
+  const offset=Math.min(saved.top,innerHeight-100);
+  window.scrollBy({top:anchor.getBoundingClientRect().top-offset,behavior:'instant'});
+  anchor.focus({preventScroll:true});
+  return true;
+}
+function showPage(languageOnly=false,returnTo=null){
   if(viewer.open)viewer.close();
+  if(inquiry.open)inquiry.close();
   const event=eventAt(),recap=recapOpen();
   const fromArchive=$('#intro').hidden;
   $('#intro').hidden=recap;
@@ -325,7 +369,7 @@ function showPage(languageOnly=false){
   if(!languageOnly)photoIndex=0;
   if(event)drawEvent(event);
   document.title=(recap?local(event?event.title:w.semester)+' | ':'')+'OpenAI Student Collective | SNU';
-  if(!languageOnly){
+  if(!languageOnly&&!returnToLink(returnTo)){
     if(recap){
       window.scrollTo(0,0);
       const panel=event?story:archive;
@@ -333,8 +377,8 @@ function showPage(languageOnly=false){
       panel.querySelector('h1').focus({preventScroll:true});
     }else{
       const target=document.getElementById(location.hash.slice(1));
-      const behavior=fromArchive||motion.matches?'instant':'smooth';
-      if(target&&target.matches('#intro > section,#next')&&target.id!=='home')target.scrollIntoView({behavior});
+      const behavior=fromArchive||motion.matches||isDirectLink()?'instant':'smooth';
+      if(target&&target.matches('#intro > section,#next,#registrations,#community')&&target.id!=='home')target.scrollIntoView({behavior});
       else window.scrollTo({top:0,behavior});
     }
   }
@@ -350,31 +394,131 @@ function translate(){
     node.textContent=node.hasAttribute('data-reverse')?pick(pair.en,pair.ko):local(pair);
   }
   drawHome();
+  observeHome();
+}
+// Copy and web fonts above the linked section can change its position.
+function isDirectLink(){
+  return location.hash==='#registrations'||location.hash==='#community';
+}
+function linkedItemInView(){
+  if(!isDirectLink())return false;
+  const rect=$(location.hash).getBoundingClientRect();
+  return rect.top<innerHeight/2 && rect.bottom>0;
+}
+function alignLinkedItem(){
+  $(location.hash).scrollIntoView({behavior:'instant'});
+}
+const hasLocalePath=()=>location.protocol!=='file:'&&['/','/en/'].includes(location.pathname);
+function setLanguage(useEnglish){
+  english=useEnglish;
+  document.documentElement.lang=pick('ko','en');
+  translate();
 }
 $('.language').onclick=()=>{
-  english=!english;
-  document.documentElement.lang=pick('ko','en');
-  if(location.protocol!=='file:'&&['/','/en/'].includes(location.pathname)){
+  const preservePosition=linkedItemInView();
+  setLanguage(!english);
+  if(hasLocalePath()){
     history.replaceState(history.state,'',pick('/','/en/')+location.search+location.hash);
   }
-  translate();
   showPage(true);
+  if(preservePosition)alignLinkedItem();
 };
-window.addEventListener('hashchange',()=>showPage());
+// History traversal between / and /en/ changes the path, so hashchange alone misses it.
+window.addEventListener('popstate',()=>{
+  const useEnglish=location.pathname==='/en/';
+  if(!hasLocalePath()||english===useEnglish)return;
+  setLanguage(useEnglish);
+  showPage(false,history.state?.returnTo);
+});
+window.addEventListener('hashchange',()=>showPage(false,history.state?.returnTo));
 window.addEventListener('scroll',markSection,{passive:true});
 window.addEventListener('resize',()=>{if(innerWidth>990)toggleMenu(false);markSection()});
-for(let n=0;n<20;n++){
-  const loop=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
-  for(const [key,value] of Object.entries({cx:160,cy:160,rx:152,ry:76,transform:'rotate('+9*n+' 160 160)'}))loop.setAttribute(key,value);
-  $('.orbits').append(loop);
+const inquiry=$('#inquiry');
+for(const button of $$('[aria-controls="inquiry"]'))button.onclick=()=>inquiry.showModal();
+inquiry.onclick=event=>{
+  if(event.target!==inquiry)return;
+  const rect=inquiry.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)inquiry.close();
+};
+
+// The real text reserves its final width and stays accessible during the visual count.
+function countUp(figure,delay){
+  const final=Number(figure.textContent);
+  const visual=el('span','count-frame','0');
+  visual.setAttribute('aria-hidden','true');
+  figure.prepend(visual);
+  const start=performance.now()+delay;
+  function frame(now){
+    if(!visual.isConnected)return;
+    const progress=Math.max(0,(now-start)/900);
+    if(progress>=1||motion.matches||recapOpen()){
+      visual.remove();
+      return;
+    }
+    const value=Math.floor(final*(1-(1-progress)**(final<20?1.5:3)));
+    if(visual.textContent!==String(value))visual.textContent=String(value);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 }
+// Both figures share a baseline. Observe just the digits, independent of wrapping labels.
+let numbersSeen=false;
+const numberObserver=new IntersectionObserver(entries=>{
+  if(numbersSeen||!entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.6))return;
+  numbersSeen=true;
+  numberObserver.disconnect();
+  $('.numbers').classList.remove('pending');
+  if(!motion.matches)$$('.numbers .figure').forEach((figure,i)=>countUp(figure,i*45));
+},{threshold:.6});
+motion.addEventListener('change',drawRegistrations);
+
+const easeOut='cubic-bezier(.2,.7,.2,1)';
+function rise(node,delay=0){
+  node.animate([{opacity:.25,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
+    {duration:460,easing:easeOut,delay,fill:'backwards'});
+}
+function enterSection(node,delay){
+  if(node.matches('.feature')){
+    node.querySelector('.picture').animate([
+      {clipPath:'inset(0 0 22% 0 round 14px)',opacity:.45},
+      {clipPath:'inset(0 0 0% 0 round 14px)',opacity:1}
+    ],{duration:630,easing:easeOut,delay,fill:'backwards'});
+    rise(node.querySelector('h3'),delay+60);
+  }else if(node.matches('.statements article')){
+    rise(node.querySelector('h2'),delay);
+    rise(node.querySelector('h3'),delay+45);
+    rise(node.querySelector('p'),delay+120);
+  }else rise(node,delay);
+}
+
+// Only stagger siblings that arrive together. A language change never replays a completed reveal.
+const seen=new Set();
+const onScreen=new IntersectionObserver(entries=>{
+  const groups=new Map();
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    onScreen.unobserve(target);
+    seen.add(target.dataset.reveal);
+    if(motion.matches)continue;
+    const group=target.parentElement;
+    const order=groups.get(group)||0;
+    enterSection(target,order*75);
+    groups.set(group,order+1);
+  }
+},{rootMargin:'0px 0px -5% 0px'});
+function observeHome(){
+  onScreen.disconnect();
+  const sections=$$('.section-title,.feature,.statements article,.programs article,#next,.profiles,#contact');
+  sections.forEach((node,i)=>{
+    node.dataset.reveal=String(i);
+    if(!seen.has(node.dataset.reveal))onScreen.observe(node);
+  });
+}
+
 translate();
 showPage();
-const onScreen=new IntersectionObserver(entries=>{
-  for(const entry of entries){
-    if(!entry.isIntersecting)continue;
-    reveal(entry.target,18);
-    onScreen.unobserve(entry.target);
-  }
-});
-for(const section of $$('.features,.statements article,.programs,#next,.profiles,#contact'))onScreen.observe(section);
+if(isDirectLink()){
+  document.fonts.ready.then(()=>{
+    if(linkedItemInView())alignLinkedItem();
+  });
+}

@@ -60,39 +60,36 @@ const wording = {
   },
 
   // 02   미션과 비전 / Mission and vision
+  getInvolved: {ko: "참여하기", en: "Get involved"},
   missionLabel: {
-    ko: `미션`,
-    en: `Our mission`
+    ko: `Our Mission`,
+    en: `Our Mission`
   },
   missionHeadline: {
-    ko: `전공에 상관없이, 누구나 직접 만듭니다`,
-    en: `Build your first prototype, whatever your major`
+    ko: `전공과 경험에 관계없이 누구나 AI를 자신 있게`,
+    en: `Every student can build confidence with AI.`
   },
   missionText: {
-    ko: `코딩이 처음인 학생도 자신의 아이디어로 시작합니다. 동료와 함께 ChatGPT와 Codex를 쓰며 첫 시제품을 만들고, 직접 시험하고 고치는 경험을 쌓습니다.`,
-    en: `No coding experience is required. Students start with a question from their own field and work with peers to build and test a first prototype using ChatGPT and Codex.`
+    ko: `다양한 전공의 학생들이 함께 배우고 실험합니다. AI를 처음 접하는 학생부터 여러 AI 도구에 익숙한 학생까지, 누구나 ChatGPT와 Codex로 자신의 아이디어를 현실로 구현할 수 있도록 돕습니다.`,
+    en: `Students from different fields learn and experiment together. Whether you’re new to AI or already use a range of AI tools, we’ll help you bring your ideas to life with ChatGPT and Codex.`
   },
   visionLabel: {
-    ko: `비전`,
-    en: `Our vision`
+    ko: `Our Vision`,
+    en: `Our Vision`
   },
   visionHeadline: {
-    ko: `한 사람의 실험이 다음 사람의 출발점이 됩니다`,
-    en: `One student’s experiment can start another’s`
+    ko: `학생들이 발견한 AI의 가능성을 세계와 나눕니다`,
+    en: `Students shape how we learn and create with AI.`
   },
   visionText: {
-    ko: `학생들이 AI로 배우고 창작하며 문제를 해결하는 새로운 방법을 발견합니다. 그 과정과 결과를 캠퍼스 안팎의 학생들과 나누고, 전 세계 커뮤니티로 이어 갑니다.`,
-    en: `We want students around the world to build on each other’s discoveries. Sharing how a project took shape gives others a starting point for learning, creating and solving problems with AI.`
+    ko: `학생들은 AI로 배우고, 창작하고, 문제를 해결하는 새로운 방법을 찾습니다. 그 과정과 결과를 전 세계 학생들과 나누며 더 많은 사람이 자신의 아이디어를 시도할 수 있는 길을 엽니다.`,
+    en: `We see students leading the way in finding new uses for AI in learning, creativity and problem-solving. By sharing their work with peers around the world, they give others a place to start.`
   },
 
   // 03   프로그램 / Program
   programLabel: {
     ko: `프로그램`,
     en: `Programs`
-  },
-  programHeading: {
-    ko: `아이디어에서 시연까지`,
-    en: `From idea to demo`
   },
   workshopName: {
     ko: `워크숍`,
@@ -117,6 +114,25 @@ const wording = {
   showcaseText: {
     ko: `학생들이 완성한 프로젝트를 직접 시연하고 제작 과정을 공유합니다. 체험 부스와 업계 연사의 강연, 네트워킹을 통해 새로운 협업 기회를 찾습니다.`,
     en: `Present a working project, explain how you made it and let others try it. Meet potential collaborators at demo booths, industry talks and networking sessions.`
+  },
+
+  // Community and footer share this destination.
+  communityUrl: `https://open.kakao.com/o/pqDgx8Pi`,
+  communityName: {
+    ko: `커뮤니티`,
+    en: `Community`
+  },
+  communityText: {
+    ko: `현재 서울대 학생들은 카카오톡 오픈채팅에서 프로젝트에 관해 질문하고 행사 소식을 나눕니다.`,
+    en: `SNU students can ask questions about their projects and get event updates in our KakaoTalk Open Chat.`
+  },
+  communityAction: {
+    ko: `커뮤니티 참여하기`,
+    en: `Join our community`
+  },
+  joinChat: {
+    ko: `카카오톡 오픈채팅 참여`,
+    en: `Join the KakaoTalk chat`
   },
 
   // 04   캠퍼스 리드 / Campus leads
@@ -157,8 +173,8 @@ const wording = {
     en: `Taehyun Kim`
   },
   taehyunMajor: {
-    ko: `전기·정보공학부 · 물리학 복수전공`,
-    en: `Electrical and Computer Engineering · Physics`
+    ko: `전기·정보공학부 · 물리천문학부 복수전공`,
+    en: `Electrical and Computer Engineering · Department of Physics and Astronomy`
   },
   taehyunBio: {
     ko: ``,
@@ -231,6 +247,10 @@ const wording = {
   launchCategory: {
     ko: `워크숍`,
     en: `Workshop`
+  },
+  launchAlt: {
+    ko: `웹사이트 배포 과정을 설명하는 진행자와 노트북으로 실습하는 서울대 학생들`,
+    en: `SNU students follow along on their laptops as the presenter explains how to publish a website.`
   },
   launchTitle: {
     ko: `Possibility to Creation | 웹사이트 공개`,
@@ -438,25 +458,23 @@ const wording = {
     en: `All events`
   },
   inNumbers: {
-    ko: `숫자로 보는 2026년 2학기`,
-    en: `Fall 2026 in numbers`
+    ko: `누적 행사 신청 인원`,
+    en: `Total event registrations`
   },
-  figureAX: {
-    ko: `AX 해커톤 신청자`,
-    en: `AX hackathon applicants`
+  hostedEvents: {
+    ko: `개최 행사`,
+    en: `Events hosted and co-hosted`
   },
-  figureTeams: {
-    ko: `게임 해커톤 참가팀`,
-    en: `Game hackathon teams`
+  // One count per event. A joint total replaces any campus-specific count.
+  recapCounts: {
+    '10-26': {count: 55},
+    '10-31': {count: 83}, // https://luma.com/n2lrizy1
+    '11-02': {count: 53},
+    '12-20': {count: 91}, // Organizer-confirmed total across all three campuses
+    '12-22': {count: 111}
   },
-  figureGames: {
-    ko: `제출한 게임 데모`,
-    en: `Game demos submitted`
-  },
-  figureDemos: {
-    ko: `쇼케이스 발표팀`,
-    en: `Showcase teams on stage`
-  },
+  // Six additional SNU events, included only in the semester total.
+  otherRegistrations: {events: 6, count: 89},
   workshopRate: {
     ko: `학기당 4회`,
     en: `Four per semester`
@@ -481,14 +499,6 @@ const wording = {
     ko: `Luma에서 일정 확인`,
     en: `View SNU on Luma`
   },
-  plans: {
-    ko: `AI 단편 영화 아이디어톤, 게임 제작 해커톤, OpenAI 개발자와의 대담을 기획하고 있습니다. 날짜와 신청 방법은 확정되는 대로 서울대 Luma 캘린더에 안내합니다.`,
-    en: `We’re planning an AI short film ideathon, a game hackathon and a conversation with OpenAI developers. We’ll post dates and registration details on SNU’s Luma calendar once confirmed.`
-  },
-  venture: {
-    ko: `스튜디오 아워에서는 사용자 인터뷰와 시제품 제작, 주간 피드백을 이어 가는 창업 트랙을 검토 중입니다. 서울대학교 창업 동아리 SNAAC과의 협업도 구상하고 있습니다.`,
-    en: `We’re considering a weekly Studio Hours track for student founders, with user interviews, prototyping and feedback. A possible collaboration with SNAAC, SNU’s entrepreneurship club, is also under consideration.`
-  },
   partnerTitle: {
     ko: `함께 만들고 싶으신가요?`,
     en: `Let’s build together`
@@ -500,6 +510,18 @@ const wording = {
   partnerAction: {
     ko: `협업 제안하기`,
     en: `Email the leads`
+  },
+  openMail: {
+    ko: `기본 메일 앱에서 작성`,
+    en: `Open email app`
+  },
+  openGmail: {
+    ko: `Gmail에서 작성`,
+    en: `Compose in Gmail`
+  },
+  closeInquiry: {
+    ko: `협업 문의 창 닫기`,
+    en: `Close collaboration options`
   },
   subject: {
     ko: `서울대학교 OpenAI Student Collective 협업 제안`,
