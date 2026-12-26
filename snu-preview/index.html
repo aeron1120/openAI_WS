@@ -33,6 +33,7 @@
     <symbol id="code" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M9 12l-3 2.5L9 17m6-5 3 2.5-3 2.5"/></symbol>
     <symbol id="studio" viewBox="0 0 24 24"><path d="M5 16H2V4h15v4M9 10h13v10h-2v3l-5-3H9Z"/><path d="M5 16v3l4-3"/></symbol>
     <symbol id="stage" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M12 16v4m-5 2 5-2 5 2M10 7l5 2.5-5 2.5z"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3.3 3.3 0 0 1 0 6.5M18 14.5c2.5.8 4 2.1 4 4.5v1"/></symbol>
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.4" ry="9.6"/><path d="M2.4 12h19.2"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
@@ -104,18 +105,23 @@
       </section>
       <section id="highlights" class="wrap chapter">
         <div class="section-title">
-          <div><span class="kicker" data-copy="semester"></span><h2 data-copy="featured"></h2></div>
+          <div><span class="kicker" id="semester" data-copy="semester"></span><h2 data-copy="featured"></h2></div>
           <a class="inline" href="#recap" data-copy="allEvents"></a>
         </div>
         <div class="features"></div>
-        <div class="numbers">
-          <h3 data-copy="inNumbers"></h3>
-          <dl class="figures"></dl>
-        </div>
+        <dl class="numbers" id="registrations" aria-labelledby="semester">
+          <div>
+            <dt data-copy="inNumbers"></dt>
+            <dd class="registration-total"></dd>
+          </div>
+          <div>
+            <dt data-copy="hostedEvents"></dt>
+            <dd class="event-total"></dd>
+          </div>
+        </dl>
       </section>
       <section id="purpose">
         <div class="wrap statements">
-          <div class="illustration" aria-hidden="true"><svg viewBox="0 0 320 320" class="orbits"></svg><img src="assets/openai.svg" alt=""></div>
           <article>
             <h2 data-copy="missionLabel"></h2>
             <div>
@@ -133,15 +139,14 @@
         </div>
       </section>
       <section id="program" class="wrap chapter">
-        <div class="section-title"><div><span class="kicker" data-copy="programLabel"></span><h2 data-copy="programHeading"></h2></div></div>
+        <div class="section-title"><h2 data-copy="programLabel"></h2></div>
         <div class="programs"></div>
         <div id="next">
           <div>
             <span class="kicker" data-copy="spring"></span>
             <h3 data-copy="upcoming"></h3>
-            <a class="solid" href="https://luma.com/openai-collective-snu" target="_blank" rel="noopener noreferrer" data-copy="follow"></a>
           </div>
-          <div><p data-copy="plans"></p><p data-copy="venture"></p></div>
+          <a class="solid" href="https://luma.com/openai-collective-snu" target="_blank" rel="noopener noreferrer" data-copy="follow"></a>
         </div>
       </section>
       <section id="leads" class="wrap leads">
@@ -172,7 +177,7 @@
       <section id="contact" class="wrap">
         <h2 data-copy="partnerTitle"></h2>
         <p data-copy="partnerText"></p>
-        <a class="solid" data-copy="partnerAction"></a>
+        <button type="button" class="solid" data-copy="partnerAction" aria-haspopup="dialog" aria-controls="inquiry"></button>
       </section>
     </div>
     <section id="recap" class="wrap" hidden>
@@ -212,6 +217,14 @@
       </article>
     </section>
   </main>
+  <dialog id="inquiry" aria-labelledby="inquiry-title">
+    <div class="dialog-head">
+      <h2 id="inquiry-title" data-copy="partnerAction"></h2>
+      <form method="dialog"><button type="submit" class="dismiss" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></form>
+    </div>
+    <a class="email-app" data-copy="openMail"></a>
+    <a class="webmail" data-copy="openGmail" target="_blank" rel="noopener noreferrer"></a>
+  </dialog>
   <dialog id="calendars" aria-labelledby="calendar-title">
     <div class="dialog-head">
       <h2 id="calendar-title" data-copy="campusCalendars"></h2>
@@ -226,8 +239,8 @@
   </dialog>
   <footer><div class="wrap">
     <a href="#home" class="signature"><img src="assets/openai.svg" alt="">OpenAI<br>Student Collective</a>
-    <div><b data-copy="campus"></b><a href="#purpose" data-copy="navPurpose"></a><a href="#leads" data-copy="navLeads"></a><a href="#contact" data-copy="contactNav"></a></div>
-    <div><b data-copy="navProgram"></b><a href="#recap" data-copy="navRecap"></a><a href="#next" data-copy="spring"></a><a href="https://luma.com/openai-collective-snu" target="_blank" rel="noopener noreferrer" data-copy="calendar"></a></div>
+    <div><b data-copy="getInvolved"></b><a href="https://luma.com/openai-collective-snu" data-copy="calendar"></a><a data-copy="joinChat"></a></div>
+    <div><b data-copy="contactNav"></b><button type="button" data-copy="partnerAction" aria-haspopup="dialog" aria-controls="inquiry"></button><a href="#leads" data-copy="navLeads"></a></div>
     <div><b>OpenAI</b><a class="official" href="https://openai.com/student-collective/" target="_blank" rel="noopener noreferrer">Student Collective</a>
       <a href="https://luma.com/openai-studentcollective" target="_blank" rel="noopener noreferrer" data-copy="globalCalendar"></a></div>
   </div></footer>

@@ -481,7 +481,7 @@
     tag.setAttribute('aria-label',name(snu)+' · Luma');
     draw();
   }
-  $('.language').addEventListener('click',language);
+  new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   new ResizeObserver(draw).observe(earth);
   language();
 })();
