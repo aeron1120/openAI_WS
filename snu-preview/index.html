@@ -43,10 +43,11 @@
       <a href="#home" class="brand"><img src="assets/collective.png" alt=""><span class="wordmark">OpenAI <span>Student Collective</span></span><img class="school-mark" src="assets/snu-crest.svg" alt="서울대학교"></a>
       <nav id="links" aria-label="Menu">
         <a href="#home" data-copy="navHome"></a>
+        <a href="#recap" data-copy="navRecap"></a>
         <a href="#purpose" data-copy="navPurpose"></a>
         <a href="#program" data-copy="navProgram"></a>
         <a href="#leads" data-copy="navLeads"></a>
-        <a href="#recap" class="recap-link" data-copy="navRecap"></a>
+        <a href="#contact" data-copy="contactNav"></a>
       </nav>
       <div class="tools">
         <button class="language" aria-label="Switch to English"><svg class="icon"><use href="#globe"/></svg><span>EN</span></button>
@@ -66,7 +67,7 @@
             </div>
             <div class="actions">
               <a class="cta" href="#recap"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span data-copy="recapLink"></span></a>
-              <a class="more" href="#program"><span data-copy="guideLink"></span></a>
+              <a class="more" href="https://luma.com/openai-collective-snu" target="_blank" rel="noopener noreferrer" data-copy="calendar"></a>
             </div>
           </div>
           <div class="network">
@@ -101,8 +102,20 @@
           </div>
         </div>
       </section>
+      <section id="highlights" class="wrap chapter">
+        <div class="section-title">
+          <div><span class="kicker" data-copy="semester"></span><h2 data-copy="featured"></h2></div>
+          <a class="inline" href="#recap" data-copy="allEvents"></a>
+        </div>
+        <div class="features"></div>
+        <div class="numbers">
+          <h3 data-copy="inNumbers"></h3>
+          <dl class="figures"></dl>
+        </div>
+      </section>
       <section id="purpose">
         <div class="wrap statements">
+          <div class="illustration" aria-hidden="true"><svg viewBox="0 0 320 320" class="orbits"></svg><img src="assets/openai.svg" alt=""></div>
           <article>
             <h2 data-copy="missionLabel"></h2>
             <div>
@@ -119,12 +132,17 @@
           </article>
         </div>
       </section>
-      <section id="program" class="block wrap">
-        <div class="section-title">
-          <div><div class="eyebrow" data-copy="programLabel"></div><h2 data-copy="programHeading"></h2></div>
-          <a href="#recap" class="inline" data-copy="recapLink"></a>
-        </div>
+      <section id="program" class="wrap chapter">
+        <div class="section-title"><div><span class="kicker" data-copy="programLabel"></span><h2 data-copy="programHeading"></h2></div></div>
         <div class="programs"></div>
+        <div id="next">
+          <div>
+            <span class="kicker" data-copy="spring"></span>
+            <h3 data-copy="upcoming"></h3>
+            <a class="solid" href="https://luma.com/openai-collective-snu" target="_blank" rel="noopener noreferrer" data-copy="follow"></a>
+          </div>
+          <div><p data-copy="plans"></p><p data-copy="venture"></p></div>
+        </div>
       </section>
       <section id="leads" class="wrap leads">
         <div class="lead-intro">
@@ -151,36 +169,47 @@
           </article>
         </div>
       </section>
+      <section id="contact" class="wrap">
+        <h2 data-copy="partnerTitle"></h2>
+        <p data-copy="partnerText"></p>
+        <a class="solid" data-copy="partnerAction"></a>
+      </section>
     </div>
     <section id="recap" class="wrap" hidden>
-      <div class="recap-heading spectrum">
-        <div><div class="eyebrow" data-copy="recapLabel"></div><h1 tabindex="-1" data-copy="semester"></h1></div>
-        <img class="blossom" src="assets/openai.svg" alt="">
-      </div>
-      <div class="recap-tools">
-        <a class="return inline" href="#home" data-copy="returnLink"></a>
-        <div class="controls">
-          <button class="prev" data-copy="previous"></button>
-          <span class="position"></span>
-          <button class="next" data-copy="next"></button>
+      <div id="archive">
+        <div class="archive-cover">
+          <div><span class="kicker" data-copy="recapLabel"></span><h1 data-copy="semester" tabindex="-1"></h1></div>
+          <img src="assets/openai.svg" alt="">
         </div>
+        <a class="inline" href="#home" data-copy="returnLink"></a>
+        <div class="index-list"></div>
       </div>
-      <div class="journal">
-        <div class="dates" role="group"></div>
-        <div class="event-picker"><select></select><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
-        <article class="story" aria-live="polite" aria-atomic="true">
-          <div class="meta"></div>
-          <h2></h2>
-          <p></p>
-          <div class="media"></div>
+      <article class="story" hidden>
+        <div class="story-bar">
+          <a href="#recap" class="inline" data-copy="allEvents"></a>
+          <div class="controls">
+            <a class="prev" data-copy="previous"></a><span class="position"></span><a class="next" data-copy="next"></a>
+          </div>
+        </div>
+        <header class="story-head">
+          <div class="meta kicker"></div>
+          <h1 tabindex="-1"></h1>
+          <p class="intro-text"></p>
+        </header>
+        <div class="media"></div>
+        <div class="story-body">
+          <p class="track-intro"></p>
+          <section class="exhibits">
+            <h2 data-copy="selected"></h2>
+            <div class="projects"></div>
+          </section>
           <dl class="story-details"></dl>
           <aside class="build" hidden>
-            <h3 data-copy="buildTitle"></h3>
-            <p></p>
-            <div class="resources"></div>
+            <h2 data-copy="buildTitle"></h2><p></p><div class="resources"></div>
           </aside>
-        </article>
-      </div>
+        </div>
+        <div class="end-story"><a class="inline" href="#recap" data-copy="allEvents"></a><a class="inline" href="#home" data-copy="returnLink"></a></div>
+      </article>
     </section>
   </main>
   <dialog id="calendars" aria-labelledby="calendar-title">
@@ -196,10 +225,11 @@
     </a>
   </dialog>
   <footer><div class="wrap">
-    <b>OpenAI Student Collective <span>·</span> SNU</b>
-    <div class="footer-links">
-      <a href="#home" class="inline" data-copy="footerLink"></a>
-    </div>
+    <a href="#home" class="signature"><img src="assets/openai.svg" alt="">OpenAI<br>Student Collective</a>
+    <div><b data-copy="campus"></b><a href="#purpose" data-copy="navPurpose"></a><a href="#leads" data-copy="navLeads"></a><a href="#contact" data-copy="contactNav"></a></div>
+    <div><b data-copy="navProgram"></b><a href="#recap" data-copy="navRecap"></a><a href="#next" data-copy="spring"></a><a href="https://luma.com/openai-collective-snu" target="_blank" rel="noopener noreferrer" data-copy="calendar"></a></div>
+    <div><b>OpenAI</b><a class="official" href="https://openai.com/student-collective/" target="_blank" rel="noopener noreferrer">Student Collective</a>
+      <a href="https://luma.com/openai-studentcollective" target="_blank" rel="noopener noreferrer" data-copy="globalCalendar"></a></div>
   </div></footer>
 </body>
 </html>
