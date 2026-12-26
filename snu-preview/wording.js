@@ -11,8 +11,8 @@ const wording = {
     en: `Seoul National University`
   },
   introduction: {
-    ko: `OpenAI Student Collective는 OpenAI가 공식 지원하는 학생 커뮤니티로, 전 세계 8개국에 분포하고 있습니다.`,
-    en: `OpenAI Student Collective is a student community officially supported by OpenAI, with chapters in eight countries.`
+    ko: `OpenAI가 공식 지원하는 글로벌 대학생 커뮤니티로, 전 세계 8개국에서 활동합니다. 서울대학교에서는 다양한 전공의 학생들이 ChatGPT와 Codex로 웹앱과 게임을 만들고 서로의 작업을 공유합니다.`,
+    en: `We’re a student community supported by OpenAI across eight countries. At SNU, students from every field use ChatGPT and Codex to build web apps and games together.`
   },
   campusCalendars: {
     ko: `캠퍼스별 일정`,
@@ -56,75 +56,67 @@ const wording = {
   },
   recapLink: {
     ko: `지난 학기 활동`,
-    en: `Last semester’s activities`
-  },
-  guideLink: {
-    ko: `프로그램 안내`,
-    en: `Program guide`
+    en: `Semester recap`
   },
 
   // 02   미션과 비전 / Mission and vision
   missionLabel: {
-    ko: `Our Mission`,
-    en: `Our Mission`
+    ko: `미션`,
+    en: `Our mission`
   },
   missionHeadline: {
-    ko: `전공과 경험에 관계없이 누구나 AI를 자신 있게`,
-    en: `Every student can build confidence with AI.`
+    ko: `전공에 상관없이, 누구나 직접 만듭니다`,
+    en: `Build your first prototype, whatever your major`
   },
   missionText: {
-    ko: `다양한 전공의 학생들이 함께 배우고 실험합니다. AI를 처음 접하는 학생부터 여러 AI 도구에 익숙한 학생까지, 누구나 ChatGPT와 Codex로 자신의 아이디어를 현실로 구현할 수 있도록 돕습니다.`,
-    en: `Students from different fields learn and experiment together. Whether you’re new to AI or already use a range of AI tools, we’ll help you bring your ideas to life with ChatGPT and Codex.`
+    ko: `코딩이 처음인 학생도 자신의 아이디어로 시작합니다. 동료와 함께 ChatGPT와 Codex를 쓰며 첫 시제품을 만들고, 직접 시험하고 고치는 경험을 쌓습니다.`,
+    en: `No coding experience is required. Students start with a question from their own field and work with peers to build and test a first prototype using ChatGPT and Codex.`
   },
   visionLabel: {
-    ko: `Our Vision`,
-    en: `Our Vision`
+    ko: `비전`,
+    en: `Our vision`
   },
   visionHeadline: {
-    ko: `학생들이 발견한 AI의 가능성을 세계와 나눕니다`,
-    en: `Students shape how we learn and create with AI.`
+    ko: `한 사람의 실험이 다음 사람의 출발점이 됩니다`,
+    en: `One student’s experiment can start another’s`
   },
   visionText: {
-    ko: `학생들은 AI로 배우고, 창작하고, 문제를 해결하는 새로운 방법을 찾습니다. 그 과정과 결과를 전 세계 학생들과 나누며 더 많은 사람이 자신의 아이디어를 시도할 수 있는 길을 엽니다.`,
-    en: `We see students leading the way in finding new uses for AI in learning, creativity and problem-solving. By sharing their work with peers around the world, they give others a place to start.`
+    ko: `학생들이 AI로 배우고 창작하며 문제를 해결하는 새로운 방법을 발견합니다. 그 과정과 결과를 캠퍼스 안팎의 학생들과 나누고, 전 세계 커뮤니티로 이어 갑니다.`,
+    en: `We want students around the world to build on each other’s discoveries. Sharing how a project took shape gives others a starting point for learning, creating and solving problems with AI.`
   },
 
   // 03   프로그램 / Program
   programLabel: {
-    ko: `Program`,
-    en: `Program`
+    ko: `프로그램`,
+    en: `Programs`
   },
   programHeading: {
-    ko: `한 학기 간의 프로그램`,
-    en: `Programs throughout the semester`
+    ko: `아이디어에서 시연까지`,
+    en: `From idea to demo`
   },
   workshopName: {
     ko: `워크숍`,
     en: `Workshops`
   },
   workshopText: {
-    ko: `학생들이 새로운 AI 활용법을 배우고, 직접 만들어 볼 수 있는 아이디어를 탐색한 뒤, 공동 작업 세션에서 계속 발전시켜 나갈 프로젝트를 선택하는 행사입니다.`,
-    en: `Students learn new ways to use AI, explore ideas for things they could make and choose a project to develop further during Studio Hours.`
+    ko: `웹앱 개발, 게임 제작, 창작 활동을 주제로 AI 활용법을 익힙니다. 워크숍과 해커톤에서 아이디어를 시험하고 한 학기 동안 발전시킬 프로젝트를 정합니다.`,
+    en: `Try new ways to use AI in a hands-on workshop or hackathon. Explore web apps, games and creative work, then choose a project to keep building.`
   },
   studioName: {
-    ko: `공동 작업 세션`,
+    ko: `스튜디오 아워`,
     en: `Studio Hours`
   },
   studioText: {
-    ko: `학생들이 각자의 프로젝트에 집중하고, 다른 학생들과 교류하며, 필요할 때 도움을 받을 수 있는 주간 공동 작업 세션입니다.`,
-    en: `Each week, students set aside time to work on their own projects alongside peers, meet other students and get support when they need it.`
+    ko: `각자의 프로젝트에 집중하는 공동 작업 시간입니다. 동료에게 작업 중인 화면을 보여 주고, 막힌 부분을 함께 풀며 다음에 시도할 일을 정합니다.`,
+    en: `Bring work in progress to a weekly coworking session. Set aside time to build, compare approaches with peers and get help when you’re stuck.`
   },
   showcaseName: {
     ko: `쇼케이스`,
-    en: `Showcases`
+    en: `Showcase`
   },
   showcaseText: {
-    ko: `학생들이 AI로 만든 결과물을 캠퍼스 전체와 함께 공유하고 축하하는 행사입니다.`,
-    en: `Students share what they’ve built with AI and celebrate their work with the whole campus.`
-  },
-  viewActivity: {
-    ko: `활동 기록 보기`,
-    en: `View activity`
+    ko: `학생들이 완성한 프로젝트를 직접 시연하고 제작 과정을 공유합니다. 체험 부스와 업계 연사의 강연, 네트워킹을 통해 새로운 협업 기회를 찾습니다.`,
+    en: `Present a working project, explain how you made it and let others try it. Meet potential collaborators at demo booths, industry talks and networking sessions.`
   },
 
   // 04   캠퍼스 리드 / Campus leads
@@ -137,8 +129,8 @@ const wording = {
     en: `Seoul National University Campus Leads`
   },
   leadsText: {
-    ko: `OpenAI가 선발한 두 명의 캠퍼스 리드가 서울대학교에서 함께 프로그램을 운영합니다. 워크숍을 열고, 학생들의 프로젝트를 돕고, 학기 말 쇼케이스를 준비합니다.`,
-    en: `OpenAI selected Seolynn Park and Taehyun Kim as Campus Leads at SNU. Together, they run workshops, support student projects and host the semester showcase.`
+    ko: `OpenAI가 선발한 두 캠퍼스 리드가 서울대학교 프로그램을 운영합니다. 행사 참여나 프로젝트에 관한 질문은 두 리드에게 직접 문의하실 수 있습니다.`,
+    en: `Two Campus Leads selected by OpenAI run the program at SNU. Contact either lead about participating in an event or developing a project.`
   },
   officialLink: {
     ko: `OpenAI 공식 프로그램 소개`,
@@ -175,8 +167,8 @@ const wording = {
 
   // 05   지난 학기 활동 / Semester recap
   recapLabel: {
-    ko: `Semester Recap`,
-    en: `Semester Recap`
+    ko: `서울대학교 활동 기록`,
+    en: `SNU event archive`
   },
   semester: {
     ko: `2026년 2학기`,
@@ -184,7 +176,7 @@ const wording = {
   },
   returnLink: {
     ko: `소개로 돌아가기`,
-    en: `Back to intro`
+    en: `Back to home`
   },
   previous: {
     ko: `이전`,
@@ -196,21 +188,17 @@ const wording = {
   },
 
   // 10.26   첫 웹앱 만들기
-  firstAppPicker: {
-    ko: `첫 웹앱 만들기`,
-    en: `First web apps`
-  },
   firstAppCategory: {
-    ko: `Workshop 1`,
-    en: `Workshop 1`
+    ko: `워크숍`,
+    en: `Workshop`
   },
   firstAppTitle: {
-    ko: `첫 웹앱 만들기`,
-    en: `Building our first web apps`
+    ko: `Idea to Reality | 첫 웹앱 만들기`,
+    en: `Idea to Reality | Building a first web app`
   },
   firstAppText: {
-    ko: `인문·사회·공학 등 다양한 전공의 학생들이 동아리와 스터디에 필요한 웹앱을 만들었습니다. 코딩을 처음 접한 학생들도 직접 만든 화면을 동료들에게 소개했습니다.`,
-    en: `Students from the humanities, social sciences and engineering built web apps for their clubs and study groups. Even first-time coders shared working prototypes with their peers.`
+    ko: `인문·사회·공학 등 다양한 전공에서 학생 55명이 신청했습니다. 참가자들은 동아리와 스터디, 개인 프로젝트에 필요한 웹앱을 만들고 첫 시제품을 서로에게 소개했습니다.`,
+    en: `The workshop drew 55 student applicants from fields including the humanities, social sciences and engineering. Participants built web apps for clubs, study groups and personal projects, then shared their first prototypes.`
   },
   firstAppAlt: {
     ko: `첫 워크숍에서 노트북으로 웹앱을 만드는 학생들`,
@@ -218,25 +206,21 @@ const wording = {
   },
 
   // 10.31   AX 해커톤
-  hackathonPicker: {
-    ko: `AX 해커톤`,
-    en: `AX Hackathon`
-  },
   hackathonCategory: {
     ko: `AX 해커톤`,
     en: `AX Hackathon`
   },
   hackathonTitle: {
-    ko: `크라이치즈버거 AX 해커톤`,
-    en: `Cry Cheese Burger AX Hackathon`
+    ko: `대학 연합 AX 해커톤`,
+    en: `Interuniversity AX Hackathon`
   },
   hackathonText: {
-    ko: `서울대학교와 연세대학교 OpenAI Student Collective가 공동 주최한 해커톤입니다. 서울대 DWNC, 연세대 YBIGTA, 고려대 ITS 학생들이 크라이치즈버거 매장에서 실제로 겪는 문제에 도전했습니다.`,
-    en: `The SNU and Yonsei OpenAI Student Collectives brought together students from SNU’s DWNC, Yonsei’s YBIGTA and Korea University’s ITS to tackle everyday problems at Cry Cheese Burger restaurants.`
+    ko: `서울대학교와 연세대학교 OpenAI Student Collective가 공동 주최했습니다. 서울대 DWNC, 연세대 YBIGTA, 고려대 ITS 소속 학생을 포함해 83명이 신청했습니다.`,
+    en: `The SNU and Yonsei OpenAI Student Collectives co-hosted the hackathon. It drew 83 applicants, including students from SNU’s DWNC, Yonsei’s YBIGTA and Korea University’s ITS.`
   },
   hackathonTracks: {
-    ko: `해커톤은 식자재 발주와 매장 운영 두 트랙으로 진행했습니다. 각 팀은 ChatGPT와 Codex를 활용해 매장 직원이 반복하는 업무를 줄일 방법을 찾고, 직접 만든 시제품으로 아이디어를 시연했습니다.`,
-    en: `The hackathon had two tracks, ingredient ordering and store operations. Teams used ChatGPT and Codex to build and demo prototypes that could save staff time on routine tasks.`
+    ko: `크라이치즈버거 매장의 실제 업무를 식자재 발주와 매장 운영 두 트랙으로 나눴습니다. 각 팀은 ChatGPT와 Codex로 발주량 추천 도구와 디지털 점검표 등 시제품을 만들고 직접 시연했습니다.`,
+    en: `Teams tackled two challenges from Cry Cheese Burger restaurants. They used ChatGPT and Codex to build and demo prototypes for ordering ingredients and managing daily store inspections.`
   },
   hackathonAlt: {
     ko: `행사 현장에서 기념사진을 찍는 해커톤 참가자들`,
@@ -244,39 +228,35 @@ const wording = {
   },
 
   // 11.02   웹사이트 공개
-  launchPicker: {
-    ko: `웹사이트 공개`,
-    en: `Publishing a site`
-  },
   launchCategory: {
-    ko: `Workshop 2`,
-    en: `Workshop 2`
+    ko: `워크숍`,
+    en: `Workshop`
   },
   launchTitle: {
-    ko: `내 컴퓨터에서 공개 주소로`,
-    en: `Publishing a website`
+    ko: `Possibility to Creation | 웹사이트 공개`,
+    en: `Possibility to Creation | Publishing a website`
   },
   launchText: {
-    ko: `첫 워크숍에서 만든 웹사이트를 다른 사람도 열 수 있도록 공개했습니다. 처음 참가한 학생들은 캠퍼스 모임 사이트를 수정해 각자의 주소로 공개했습니다.`,
-    en: `Students published the websites they had built in the first workshop. First-time participants customized a campus meetup site and published it at their own URL.`
+    ko: `학생 53명이 신청한 두 번째 워크숍에서 참가자들은 첫 워크숍에서 만든 웹사이트를 공개했습니다. 처음 참여한 학생들도 캠퍼스 모임 예제를 수정해 자신의 사이트를 배포했습니다.`,
+    en: `The second workshop drew 53 student applicants. Returning participants published the sites they had built in October. Newcomers customized a campus meetup site and published their own versions.`
   },
 
   // 12.20   대학전쟁: AI Game Build
   battleCategory: {
-    ko: `Workshop 4`,
-    en: `Workshop 4`
+    ko: `게임 해커톤`,
+    en: `Game hackathon`
   },
   battleTitle: {
     ko: `대학전쟁: AI Game Build`,
-    en: `대학전쟁: AI Game Build`
+    en: `Campus War: AI Game Build`
   },
   battleText: {
-    ko: `서울대학교에서 열린 하루 동안의 게임 개발 해커톤에 세 대학 학생 91명이 55개 팀으로 참여했습니다. 이번 학기 가장 큰 해커톤으로, 결선에 오른 다섯 팀이 무대에서 게임을 직접 시연했습니다.`,
-    en: `At SNU, 91 students from three universities formed 55 teams for our largest hackathon of the semester. By the end of the day, five finalists were on stage demonstrating playable games.`
+    ko: `서울대학교·고려대학교·이화여자대학교 학생 91명이 55개 팀으로 참여한 하루 동안의 게임 해커톤입니다. 44개 팀이 게임 데모를 제출했고, 결선에 오른 다섯 팀이 무대에서 게임을 시연했습니다.`,
+    en: `91 students from SNU, Korea University and Ewha Womans University entered the one-day hackathon in 55 teams. Of those, 44 teams submitted game demos and five finalists took the stage.`
   },
   battleDetail: {
-    ko: `서울대·고려대·이화여대 학생들은 개인 또는 최대 4인 팀으로 참가했습니다. ChatGPT로 게임 규칙을 구상하고 Codex로 구현한 뒤, 직접 플레이하며 난이도와 조작 방식을 다듬었습니다. 게임·AI 업계 실무자 약 30명이 멘토와 심사위원으로 참여했습니다.`,
-    en: `Students from SNU, Korea University and Ewha worked solo or in teams of up to four. They planned the rules with ChatGPT, built features with Codex and playtested the controls and difficulty. About 30 professionals from the games and AI industries mentored teams and judged entries.`
+    ko: `참가자들은 혼자 또는 최대 네 명이 한 팀으로 ChatGPT와 게임 규칙을 구상하고 Codex로 구현했습니다. 게임·AI 업계 실무자 약 30명이 멘토와 심사위원으로 참여했고, 학생들은 피드백을 반영해 조작법과 난이도를 다듬었습니다.`,
+    en: `Students worked solo or in teams of up to four. They planned game mechanics with ChatGPT, implemented them with Codex and refined the controls and difficulty through playtesting. About 30 game and AI professionals joined as mentors and judges.`
   },
   battleAlt: {
     ko: `노트북으로 게임을 개발하는 참가자들`,
@@ -284,21 +264,17 @@ const wording = {
   },
 
   // 12.22   프로젝트 쇼케이스
-  exhibitionPicker: {
-    ko: `프로젝트 쇼케이스`,
-    en: `Project showcase`
-  },
   exhibitionCategory: {
-    ko: `Showcase`,
+    ko: `쇼케이스`,
     en: `Showcase`
   },
   exhibitionTitle: {
     ko: `서울대학교 AI 프로젝트 쇼케이스`,
-    en: `Seoul National University AI Project Showcase`
+    en: `SNU AI Project Showcase`
   },
   exhibitionText: {
-    ko: `서울대학교 32-1동 4층 해동홀에서 열린 학기 말 쇼케이스에 학생 110명이 참석했습니다. 다섯 팀이 ChatGPT와 Codex로 만든 프로젝트를 발표하고 직접 시연한 뒤 관객의 질문에 답했습니다.`,
-    en: `110 students attended the semester showcase in Haedong Hall on the fourth floor of SNU Building 32-1. Five teams presented projects built with ChatGPT and Codex, gave live demos and answered questions from the audience.`
+    ko: `서울대학교 해동홀에 학생 약 100명이 모였습니다. 다섯 팀이 ChatGPT와 Codex로 만든 프로젝트를 직접 시연하고, 제작 과정에 관한 관객의 질문에 답했습니다.`,
+    en: `About 100 students gathered in Haedong Hall at SNU. Five teams presented and demonstrated projects built with ChatGPT and Codex, then took questions from the audience.`
   },
   exhibitionDetail: {
     ko: `OpenAI Korea와 삼성전자 연사들이 강연했습니다. 학생들은 전시 부스에서 프로젝트를 소개하고 네트워킹 시간에 연사 및 다른 참가자들과 대화를 나눴습니다.`,
@@ -361,13 +337,13 @@ const wording = {
   },
 
   circuitProject: {
-    ko: `학생들은 스위치를 켜는 순서에 따라 회로를 지나는 신호가 어떻게 달라지는지 실험했습니다. AI로 회로를 시뮬레이션한 뒤, 64칸짜리 회로를 직접 조립해 측정값과 예측값을 비교했습니다.`,
-    en: `How does the order in which switches turn on affect a signal? The team used AI to simulate a circuit, then assembled a 64-cell version by hand and compared the measurements with their predictions.`
+    ko: `스위치를 켜는 순서가 신호에 어떤 영향을 줄지 Codex로 시뮬레이션했습니다. 학생들은 브레드보드 8장에 64칸 회로를 조립하고 실제 측정값과 예측값을 비교했습니다.`,
+    en: `The team modeled how switch order affects a signal with Codex, then assembled a 64-cell circuit on eight breadboards to compare predictions with measurements.`
   },
 
   spaceProject: {
-    ko: `플레이어가 우주선을 몰고 정거장을 오가며 광석을 사고파는 게임입니다. 한곳에 많이 팔수록 시세가 떨어지기 때문에, 보급 기지를 짓고 더 먼 시장으로 향하는 항로를 개척해야 합니다.`,
-    en: `Players pilot a spaceship between stations to trade ore. Selling too much in one market drives the price down, so players build supply bases to reach new buyers farther away.`
+    ko: `플레이어가 우주선으로 광석을 운반하고 시세에 따라 새 항로를 찾는 무역 게임입니다. 학생들은 AI로 코드와 3D 소품을 만들고, 직접 플레이하며 이륙 동작의 오류를 찾아 테스트를 개선했습니다.`,
+    en: `Players trade ore across space as prices shift. The team used AI to write code and build 3D props. Playtesting uncovered a launch bug, so they rewrote the test to follow a player’s actual steps.`
   },
 
   campusProject: {
@@ -376,8 +352,8 @@ const wording = {
   },
 
   gameProject: {
-    ko: `이틀 전 대학전쟁에서 시작한 3D 브라우저 게임입니다. Jihoo Kim과 Jin Oh Jeong 두 학생은 운동으로 강해지는 보디빌더와 피를 빨아 성장하는 모기의 대결을 ChatGPT로 구상했습니다. Codex로 기능을 구현한 뒤 두 역할을 직접 플레이하며 게임 규칙을 다듬었습니다.`,
-    en: `Jihoo Kim and Jin Oh Jeong started this 3D browser game at the hackathon two days earlier. A bodybuilder grows stronger by exercising while a mosquito grows by drawing blood. The team developed the concept with ChatGPT, built playable features with Codex and refined the rules by playing both roles.`
+    ko: `대학전쟁에서 Jihoo Kim과 Jin Oh Jeong이 만든 3D 브라우저 게임입니다. 운동하는 보디빌더와 피를 빨아 성장하는 모기의 대결을 ChatGPT로 구상하고, Codex로 구현한 뒤 두 역할을 번갈아 플레이하며 규칙을 다듬었습니다.`,
+    en: `Jihoo Kim and Jin Oh Jeong started this 3D browser game at Campus War. A bodybuilder gains strength by training and a mosquito by feeding. They designed the concept with ChatGPT, built it with Codex and refined the rules by playing both roles.`
   },
 
   showPhoto1: {
@@ -428,8 +404,8 @@ const wording = {
     en: `Campus Leads`
   },
   navRecap: {
-    ko: `Recap`,
-    en: `Recap`
+    ko: `활동 기록`,
+    en: `Events`
   },
   buildTitle: {
     ko: `직접 만들기`,
@@ -443,8 +419,138 @@ const wording = {
     ko: `예제 사이트에 다음 모임의 시간과 장소를 넣고 신청 버튼을 연결합니다. 공개한 주소를 친구에게 보내 휴대폰에서도 신청할 수 있는지 확인합니다.`,
     en: `Add your next meetup’s time, location and RSVP link to the starter site. Publish it and send the link to a friend to try on their phone.`
   },
-  footerLink: {
-    ko: `소개로`,
-    en: `Back to intro`
+
+  // 07   홈, 학기 기록과 협업 / Homepage, semester archive and collaboration
+  calendar: {
+    ko: `서울대 행사 일정`,
+    en: `SNU calendar`
+  },
+  contactNav: {
+    ko: `협업 문의`,
+    en: `Contact`
+  },
+  featured: {
+    ko: `지난 학기 하이라이트`,
+    en: `Semester highlights`
+  },
+  allEvents: {
+    ko: `전체 활동 보기`,
+    en: `All events`
+  },
+  inNumbers: {
+    ko: `숫자로 보는 2026년 2학기`,
+    en: `Fall 2026 in numbers`
+  },
+  figureAX: {
+    ko: `AX 해커톤 신청자`,
+    en: `AX hackathon applicants`
+  },
+  figureTeams: {
+    ko: `게임 해커톤 참가팀`,
+    en: `Game hackathon teams`
+  },
+  figureGames: {
+    ko: `제출한 게임 데모`,
+    en: `Game demos submitted`
+  },
+  figureDemos: {
+    ko: `쇼케이스 발표팀`,
+    en: `Showcase teams on stage`
+  },
+  workshopRate: {
+    ko: `학기당 4회`,
+    en: `Four per semester`
+  },
+  studioRate: {
+    ko: `매주`,
+    en: `Weekly`
+  },
+  showcaseRate: {
+    ko: `학기 말 1회`,
+    en: `Once each semester`
+  },
+  spring: {
+    ko: `2027년 1학기`,
+    en: `Spring 2027`
+  },
+  upcoming: {
+    ko: `다음 학기를 준비하고 있습니다`,
+    en: `What’s in the works`
+  },
+  follow: {
+    ko: `Luma에서 일정 확인`,
+    en: `View SNU on Luma`
+  },
+  plans: {
+    ko: `AI 단편 영화 아이디어톤, 게임 제작 해커톤, OpenAI 개발자와의 대담을 기획하고 있습니다. 날짜와 신청 방법은 확정되는 대로 서울대 Luma 캘린더에 안내합니다.`,
+    en: `We’re planning an AI short film ideathon, a game hackathon and a conversation with OpenAI developers. We’ll post dates and registration details on SNU’s Luma calendar once confirmed.`
+  },
+  venture: {
+    ko: `스튜디오 아워에서는 사용자 인터뷰와 시제품 제작, 주간 피드백을 이어 가는 창업 트랙을 검토 중입니다. 서울대학교 창업 동아리 SNAAC과의 협업도 구상하고 있습니다.`,
+    en: `We’re considering a weekly Studio Hours track for student founders, with user interviews, prototyping and feedback. A possible collaboration with SNAAC, SNU’s entrepreneurship club, is also under consideration.`
+  },
+  partnerTitle: {
+    ko: `함께 만들고 싶으신가요?`,
+    en: `Let’s build together`
+  },
+  partnerText: {
+    ko: `기업의 현장 과제를 다루는 해커톤부터 대학 간 공동 행사, 강연과 멘토링, 행사 후원까지 다양한 제안을 환영합니다.`,
+    en: `Bring us a real business problem for a hackathon, co-host an event with another university, join as a speaker or mentor, or sponsor a student event.`
+  },
+  partnerAction: {
+    ko: `협업 제안하기`,
+    en: `Email the leads`
+  },
+  subject: {
+    ko: `서울대학교 OpenAI Student Collective 협업 제안`,
+    en: `Collaboration with OpenAI Student Collective at SNU`
+  },
+  campusRoom: {
+    ko: `서울대학교 56동 105호`,
+    en: `SNU Building 56, Room 105`
+  },
+  gameRoom: {
+    ko: `서울대학교 관악캠퍼스 39동`,
+    en: `Building 39, SNU Gwanak Campus`
+  },
+  showRoom: {
+    ko: `서울대학교 32-1동 4층 해동홀`,
+    en: `Haedong Hall, 4F, SNU Building 32-1`
+  },
+  firstSummary: {
+    ko: `코딩이 처음인 학생들도 동아리와 스터디를 위한 웹앱을 만들었습니다.`,
+    en: `First-time coders built web apps for clubs and study groups.`
+  },
+  axSummary: {
+    ko: `크라이치즈버거 매장의 발주와 점검 업무를 개선할 시제품을 만들었습니다.`,
+    en: `Teams built ordering tools and digital checklists for Cry Cheese Burger restaurants.`
+  },
+  siteSummary: {
+    ko: `노트북에서만 열리던 웹사이트를 배포하고 다른 사람과 주소를 공유했습니다.`,
+    en: `Students took their first websites online and shared a public link.`
+  },
+  gameSummary: {
+    ko: `세 대학 학생들이 하루 동안 만든 게임 데모 44개를 제출했습니다. 결선에 오른 다섯 팀은 무대에서 직접 게임을 선보였습니다.`,
+    en: `In a single day, students from three universities submitted 44 game demos. Five teams played their games live on stage.`
+  },
+  showSummary: {
+    ko: `회로 실험부터 우주 무역 게임까지, 다섯 팀이 프로젝트를 시연했습니다.`,
+    en: `Five teams presented their work, from a circuit experiment to a space trading game.`
+  },
+  selected: {
+    ko: `학생들이 만든 프로젝트`,
+    en: `Selected student builds`
+  },
+  photoLabel: {
+    ko: `현장 사진`,
+    en: `Event photos`
+  },
+  openPhoto: {
+    ko: `사진 크게 보기`,
+    en: `Enlarge photo`
+  },
+  closePhoto: {
+    ko: `사진 닫기`,
+    en: `Close photo`
   },
 };
