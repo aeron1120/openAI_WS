@@ -166,7 +166,7 @@ html:has(#calendars[open]){overflow:hidden}
 .school-results{overflow:auto;overscroll-behavior:contain;min-height:60px}
 .school-results h3{font-size:14px;color:var(--muted);padding:13px 10px;background:var(--paper);position:sticky;top:0;border-bottom:1px solid var(--line)}
 .school-results a{padding:13px 10px;border-radius:10px;font-size:16px;font-weight:510;outline-offset:-3px}
-.school-results a:is(:hover,:focus-visible){background:var(--lilac)}
+.school-results a:is(:hover,:focus-visible){background:#eceaff}
 .school-results a:after{content:"↗";font-size:18px;color:var(--muted)}
 .all-events{border-top:1px solid var(--line);padding:18px 8px 0;font-weight:600}
 .all-events span+span{color:#5540b8}
@@ -206,6 +206,7 @@ html:has(#calendars[open]){overflow:hidden}
 h1,h2,h3,.event-text p{text-wrap:balance}
 h1[tabindex="-1"]:focus{outline:0}
 h2{font-size:clamp(36px,3.55vw,54px);font-weight:590;line-height:1.13;letter-spacing:-.054em}
+.chapter{padding-block:var(--space)}
 #highlights{padding-top:clamp(50px,4.7vw,80px)}
 .section-title,.story-bar,.end-story{display:flex;align-items:end;justify-content:space-between;gap:16px}
 .section-title{margin-bottom:30px}
