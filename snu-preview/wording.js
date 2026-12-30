@@ -228,7 +228,7 @@ const wording = {
   },
   hackathonTitle: {
     ko: `대학 연합 AX 해커톤`,
-    en: `Interuniversity AX Hackathon`
+    en: `Inter-University AX Hackathon`
   },
   hackathonText: {
     ko: `서울대학교와 연세대학교 OpenAI Student Collective가 공동 주최했습니다. 서울대 DWNC, 연세대 YBIGTA, 고려대 ITS 소속 학생을 포함해 83명이 신청했습니다.`,
@@ -275,8 +275,8 @@ const wording = {
     en: `91 students from SNU, Korea University and Ewha Womans University entered the one-day hackathon in 55 teams. Of those, 44 teams submitted game demos and five finalists took the stage.`
   },
   battleDetail: {
-    ko: `참가자들은 혼자 또는 최대 네 명이 한 팀으로 ChatGPT와 게임 규칙을 구상하고 Codex로 구현했습니다. 게임·AI 업계 실무자 약 30명이 멘토와 심사위원으로 참여했고, 학생들은 피드백을 반영해 조작법과 난이도를 다듬었습니다.`,
-    en: `Students worked solo or in teams of up to four. They planned game mechanics with ChatGPT, implemented them with Codex and refined the controls and difficulty through playtesting. About 30 game and AI professionals joined as mentors and judges.`
+    ko: `대회에서는 OpenAI 도구만 사용할 수 있었습니다. 참가자들은 개인 또는 최대 4인 팀으로 참여해 ChatGPT로 게임 규칙을 구상하고 Codex로 구현했습니다. 게임·AI 업계 실무자 약 30명이 멘토와 심사위원으로 참여했고, 학생들은 피드백을 반영해 조작법과 난이도를 다듬었습니다.`,
+    en: `Only OpenAI tools were allowed. Students worked solo or in teams of up to four. They planned game mechanics with ChatGPT, implemented them with Codex and refined the controls and difficulty through playtesting. About 30 game and AI professionals joined as mentors and judges.`
   },
   battleAlt: {
     ko: `노트북으로 게임을 개발하는 참가자들`,
@@ -351,14 +351,9 @@ const wording = {
     en: `An organizer introduces the hackathon on stage`
   },
 
-  campusDemo: {
-    ko: `꽁밥 캠퍼스 열기`,
-    en: `Open Kkongbap Campus`
-  },
-
   circuitProject: {
-    ko: `스위치를 켜는 순서가 신호에 어떤 영향을 줄지 Codex로 시뮬레이션했습니다. 학생들은 브레드보드 8장에 64칸 회로를 조립하고 실제 측정값과 예측값을 비교했습니다.`,
-    en: `The team modeled how switch order affects a signal with Codex, then assembled a 64-cell circuit on eight breadboards to compare predictions with measurements.`
+    ko: `학생들은 스위치를 켜는 순서가 신호 세기에 미치는 영향을 연구했습니다. Codex로 시뮬레이션한 결과를 실제 64칸 회로의 측정값과 비교했습니다.`,
+    en: `Students researched how switch order affects signal strength. They compared their Codex simulations with measurements from a 64-cell circuit.`
   },
 
   spaceProject: {
@@ -366,14 +361,19 @@ const wording = {
     en: `Players trade ore across space as prices shift. The team used AI to write code and build 3D props. Playtesting uncovered a launch bug, so they rewrote the test to follow a player’s actual steps.`
   },
 
-  campusProject: {
-    ko: `학교 공지 메일에서 행사 일시와 장소, 식사·간식 제공 정보를 AI로 추출해 하나의 달력에 모으는 서비스입니다. 참석자는 원하는 일정을 개인 캘린더에 저장할 수 있습니다.`,
-    en: `This campus calendar uses AI to extract event dates, locations and free meal or snack offers from university emails. Students can save events to their own calendars.`
+  gameProject: {
+    ko: `학생들이 대학전쟁에서 만든 3D 브라우저 게임입니다. 운동하는 보디빌더와 피를 빨아 성장하는 모기의 대결을 ChatGPT로 구상하고, Codex로 구현한 뒤 두 역할을 번갈아 플레이하며 규칙을 다듬었습니다.`,
+    en: `The students started this 3D browser game at Campus War. A bodybuilder gains strength by training and a mosquito by feeding. They designed the concept with ChatGPT, built it with Codex and refined the rules by playing both roles.`
   },
 
-  gameProject: {
-    ko: `대학전쟁에서 Jihoo Kim과 Jin Oh Jeong이 만든 3D 브라우저 게임입니다. 운동하는 보디빌더와 피를 빨아 성장하는 모기의 대결을 ChatGPT로 구상하고, Codex로 구현한 뒤 두 역할을 번갈아 플레이하며 규칙을 다듬었습니다.`,
-    en: `Jihoo Kim and Jin Oh Jeong started this 3D browser game at Campus War. A bodybuilder gains strength by training and a mosquito by feeding. They designed the concept with ChatGPT, built it with Codex and refined the rules by playing both roles.`
+  versProject: {
+    ko: `VERS는 강의 자료와 필기, 녹음을 과목별로 모아 한곳에서 공부할 수 있는 앱입니다. 강의 슬라이드의 문장이나 그림을 선택해 AI에 질문하고, 답변의 출처를 눌러 원본 슬라이드로 돌아갈 수 있습니다. 수업 자료로 만든 모의고사는 손글씨로 풀 수 있습니다.`,
+    en: `VERS brings lecture slides, notes and recordings together for each course. Students can ask AI about a passage or diagram and follow the citation back to the slide. They can also turn course materials into practice exams and write answers by hand.`
+  },
+
+  shapeProject: {
+    ko: `서울대 휴머노이드 로봇 동아리 SHAPE는 스마트폰 세 대로 G1 로봇의 상체를 원격 조종하는 피지컬 AI 실험을 선보였습니다. 학생들은 Codex로 앱을 개발해 양손과 허리의 움직임을 측정했습니다. SONIC은 이 데이터를 바탕으로 로봇이 따라 할 자세를 계산했습니다.`,
+    en: `In a physical AI experiment, SNU’s robotics club SHAPE used three smartphones to control a G1 humanoid robot’s upper body. One phone in each hand and one at the waist tracked the operator’s movements. The team used Codex to build the phone app and connect it to SONIC, which translated those movements into target poses for the robot.`
   },
 
   showPhoto1: {
