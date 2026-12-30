@@ -398,7 +398,7 @@ body:has(dialog[open]){overflow:hidden}
 .resources a:hover{color:white;background:var(--violet)}
 .exhibits h2{font-size:clamp(27px,3vw,42px);margin:60px 0 26px}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 5%;margin-bottom:52px}
-.projects img{width:100%;aspect-ratio:2.25;border-radius:13px}
+.projects img{width:100%;aspect-ratio:16/9;border-radius:13px}
 .projects h3{font-size:24px;letter-spacing:-.04em;font-weight:590;margin:19px 0 10px}
 .projects p{font-size:16px}
 .projects a{margin-top:5px}

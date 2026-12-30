@@ -46,10 +46,11 @@ const events = [
   { day:'12-22', summary:w.showSummary, venue:w.showRoom, category:w.exhibitionCategory, title:w.exhibitionTitle, intro:w.exhibitionText,
     photos:[3,1,5,6].map(n=>['showcase-'+n+'.jpg',w['showPhoto'+n]]),
     projects:[
-      ['꽁밥 캠퍼스','Kkongbap Campus',w.campusProject,w.campusDemo,'https://kkongbap.pages.dev/'],
       ['Circuit Horizon','Circuit Horizon',w.circuitProject],
       ['SPACE VENETIA','SPACE VENETIA',w.spaceProject],
-      ['BULKER SUCKER','BULKER SUCKER',w.gameProject]
+      ['BULKER SUCKER','BULKER SUCKER',w.gameProject],
+      ['VERS','VERS',w.versProject],
+      ['SHAPE','SHAPE',w.shapeProject]
     ],
     rows:[['강연과 교류','Talks and networking',w.exhibitionDetail]] }
 ];
@@ -263,8 +264,8 @@ function drawEvent(event){
   $('.projects').replaceChildren(...(event.projects||[]).map(([ko,en,copy,action,url],i)=>{
     const project=el('article');
     const artwork=new Image();
-    artwork.src=new URL(['calendar.svg','circuit.svg','orbit.svg','versus.svg'][i],photoRoot).href;
-    artwork.alt='';
+    artwork.src=new URL(['show-circuit.webp','show-venetia.webp','show-bulker.webp','show-vers.webp','show-shape.webp'][i],photoRoot).href;
+    artwork.alt=pick(ko+' 발표 슬라이드',en+' presentation slide');
     project.append(artwork,el('h3','',pick(ko,en)),el('p','',local(copy)));
     if(url)project.append(outbound(local(action),url));
     return project;
